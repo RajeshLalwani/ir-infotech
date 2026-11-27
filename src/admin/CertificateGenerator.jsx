@@ -301,9 +301,9 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
             className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#020a18] box-border overflow-hidden"
             style={{ width: '1080px', height: '760px', padding: 0 }}
           >
-            {/* INNER CRISP AQUA DOUBLE SECURITY BORDER (ZERO BLUR) */}
-            <div className="absolute inset-0 border-2 border-[#00e5ff] pointer-events-none z-20" />
-            <div className="absolute inset-1.5 border border-[#0891b2]/40 pointer-events-none z-20" />
+            {/* INNER CRISP AQUA DOUBLE SECURITY BORDER (ZERO GLOW) */}
+            <div className="absolute inset-0 border border-[#0891b2] pointer-events-none z-20" />
+            <div className="absolute inset-1.5 border border-[#0891b2]/35 pointer-events-none z-20" />
 
             {/* SUBTLE BACKGROUND WATERMARK EMBLEM (3D CYBER EYE AT 4% OPACITY) */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04] select-none z-0">
@@ -321,9 +321,8 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
             {/* 1. CYBER HEADER BANNER (GLOW ON DESIGNS/LOGO ONLY, CRISP LINES WITHOUT EXCESS EDGE GLOW) */}
             <div className="relative z-10 bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0">
-              {/* Crisp Bottom Border Line (Zero Heavy Glow) */}
-              <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0284c7] via-[#00e5ff] to-[#0284c7]" />
-              <div className="absolute bottom-[4px] left-12 right-12 h-[1px] bg-[#67e8f9]/35" />
+              {/* Crisp Bottom Border Line (Zero Glow) */}
+              <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0891b2]" />
 
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 110" preserveAspectRatio="none">
                 <defs>
@@ -389,9 +388,9 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
             <div className="relative z-10 px-12 py-3 text-center my-auto space-y-3">
               
-              {/* Vibrant Aquatic Title Banner (Pure Black + Electric Aqua) */}
+              {/* Crisp Title Banner (Zero Border Glow) */}
               <div className="space-y-1.5">
-                <div className="inline-block px-10 py-2 rounded-full bg-[#000000] border-2 border-[#00f5ff] shadow-md">
+                <div className="inline-block px-10 py-2 rounded-full bg-[#000000] border-[1.5px] border-[#0891b2]">
                   <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.24em] uppercase">
                     CERTIFICATE OF INTERNSHIP COMPLETION
                   </h2>
@@ -487,8 +486,7 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               {/* CYBER FOOTER BANNER (GLOW ON WAVE DESIGNS ONLY, CRISP BORDER LINE) */}
               <div className="relative bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0284c7] via-[#00e5ff] to-[#0284c7]" />
-                <div className="absolute top-[4px] left-12 right-12 h-[1px] bg-[#67e8f9]/35" />
+                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#0891b2]" />
 
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
                   <defs>
