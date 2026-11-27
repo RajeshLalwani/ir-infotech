@@ -58,17 +58,21 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
     if (!dStr) return '';
     try {
       const d = new Date(dStr);
-      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
     } catch {
       return dStr;
     }
+  };
+
+  const formatDuration = (m) => {
+    const val = parseInt(m, 10);
+    return `${m} ${val === 1 ? 'Month' : 'Months'}`;
   };
 
   const handleDownloadPDF = async () => {
     if (!certRef.current) return;
     setDownloading(true);
     try {
-      // If new, register in database
       if (!existingCert) {
         await issueCertificate(intern.id, {
           certificate_id: certificateId,
@@ -76,17 +80,16 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
         });
       }
 
-      // Capture landscape A4
       const element = certRef.current;
       const canvas = await html2canvas(element, {
         scale: 2,
         useCORS: true,
         logging: false,
-        backgroundColor: '#ffffff'
+        backgroundColor: '#05070f'
       });
 
       const imgData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF('l', 'mm', 'a4'); // Landscape A4
+      const pdf = new jsPDF('l', 'mm', 'a4');
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
@@ -96,33 +99,34 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
       setDownloading(false);
       onSuccess?.();
     } catch (err) {
-      console.error('Certificate PDF generation error:', err);
+      console.error('PDF generation error:', err);
       setDownloading(false);
-      alert('Error generating certificate PDF: ' + err.message);
+      alert('Error generating PDF: ' + err.message);
     }
   };
 
   const handleRevoke = async () => {
     if (!revokeReason.trim()) {
-      alert('Please state a formal reason for certificate revocation.');
+      alert('Please provide a mandatory reason for certificate revocation.');
       return;
     }
     setRevokeLoading(true);
     try {
       await revokeCertificate(certificateId, revokeReason);
-      setRevokeLoading(false);
+      alert(`Certificate ${certificateId} has been revoked.`);
       setIsRevoking(false);
       onSuccess?.();
       onClose();
     } catch (err) {
+      alert('Error revoking certificate: ' + err.message);
+    } finally {
       setRevokeLoading(false);
-      alert('Failed to revoke certificate: ' + err.message);
     }
   };
 
   const handleReissue = async () => {
     if (!reissueReason.trim()) {
-      alert('Please state a reason for reissuing this certificate.');
+      alert('Please provide a mandatory reason for reissuing the credential.');
       return;
     }
     try {
@@ -130,78 +134,82 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
         intern_name: correctedName,
         domain: correctedDomain
       }, reissueReason);
+      alert(`Certificate ${certificateId} has been reissued with recorded audit trail.`);
       setIsReissuing(false);
       onSuccess?.();
-      alert('Certificate reissued and revision logged successfully.');
+      onClose();
     } catch (err) {
-      alert('Failed to reissue: ' + err.message);
+      alert('Error reissuing certificate: ' + err.message);
     }
   };
 
   const isRevoked = existingCert?.status === 'REVOKED';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/90 backdrop-blur-xl overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-xl overflow-y-auto">
       <div className="relative w-full max-w-6xl glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/10 my-4 max-h-[96vh] flex flex-col">
         
         {/* Top Rim Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1.5px] bg-gradient-to-r from-transparent via-[#00f0ff] to-transparent shadow-[0_0_8px_#00f0ff]" />
 
-        {/* Modal Action Bar */}
+        {/* Modal Action Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-xl border ${isRevoked ? 'bg-red-950/40 border-red-500/30 text-red-400' : 'bg-cyan-950/40 border-cyan-500/20 text-cyan-400'}`}>
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
+          <div>
+            <div className="flex items-center gap-2">
               <h2 className="text-base sm:text-lg font-bold font-tech text-white flex items-center gap-2">
-                Internship Completion Certificate
-                {isRevoked && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-sans font-bold bg-red-500/20 text-red-400 border border-red-500/30">
-                    REVOKED
-                  </span>
-                )}
+                IR InfoTech Completion Certificate
               </h2>
-              <p className="text-xs text-slate-400">
-                Candidate: <span className="text-white font-semibold">{existingCert?.intern_name || intern.full_name}</span> • Certificate ID: <span className="text-cyan-400 font-mono font-bold">{certificateId}</span>
-              </p>
+              {isRevoked ? (
+                <span className="badge-danger flex items-center gap-1 text-xs">
+                  <Ban className="w-3 h-3" /> REVOKED
+                </span>
+              ) : existingCert ? (
+                <span className="badge-success flex items-center gap-1 text-xs">
+                  <CheckCircle className="w-3 h-3" /> ISSUED
+                </span>
+              ) : (
+                <span className="badge-cyber flex items-center gap-1 text-xs">
+                  <FileText className="w-3 h-3" /> READY TO ISSUE
+                </span>
+              )}
             </div>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Candidate: <span className="text-white font-semibold">{existingCert?.intern_name || intern.full_name}</span> • Credential ID: <span className="text-cyan-400 font-mono font-bold">{certificateId}</span>
+            </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             {existingCert && !isRevoked && (
               <>
                 <button
-                  onClick={() => setIsReissuing(!isReissuing)}
+                  onClick={() => { setIsReissuing(!isReissuing); setIsRevoking(false); }}
                   className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  Reissue / Correct
+                  <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
+                  Correct & Reissue
                 </button>
                 <button
-                  onClick={() => setIsRevoking(!isRevoking)}
-                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-950/30 border border-red-500/30 text-red-300 hover:text-red-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  onClick={() => { setIsRevoking(!isRevoking); setIsReissuing(false); }}
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Ban className="w-3.5 h-3.5" />
-                  Revoke Certificate
+                  Revoke
                 </button>
               </>
             )}
 
-            {!isRevoked && (
-              <button
-                onClick={handleDownloadPDF}
-                disabled={downloading}
-                className="px-4 py-1.5 rounded-xl text-xs font-semibold font-tech tracking-wider uppercase text-black bg-gradient-to-r from-cyan-400 to-teal-300 hover:opacity-95 transition-opacity flex items-center gap-2 shadow-lg shadow-cyan-500/10 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                {downloading ? 'Rendering PDF...' : 'Download Landscape A4 PDF'}
-              </button>
-            )}
+            <button
+              onClick={handleDownloadPDF}
+              disabled={downloading || isRevoked}
+              className="px-4 py-1.5 rounded-xl text-xs font-semibold font-tech tracking-wider uppercase text-black bg-cyan-400 hover:bg-cyan-300 transition-colors flex items-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer disabled:opacity-50"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {downloading ? 'Rendering PDF...' : 'Download Official PDF'}
+            </button>
 
             <button
               onClick={onClose}
-              aria-label="Close certificate modal"
+              aria-label="Close modal"
               className="p-1.5 text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -214,30 +222,24 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
           <div className="p-4 bg-red-950/30 rounded-2xl border border-red-500/30 space-y-3 shrink-0 my-3 text-xs">
             <div className="flex items-center gap-2 font-bold text-red-400 uppercase tracking-wider">
               <AlertTriangle className="w-4 h-4" />
-              Revoke Verified Credential: {certificateId}
+              Mandatory Revocation Audit Record
             </div>
-            <p className="text-slate-300">
-              Revoking this credential will immediately mark it as <strong>REVOKED</strong> on the public verification portal. Please state the documented reason below:
+            <p className="text-slate-300 leading-relaxed">
+              Revoking this certificate will invalidate the public verification record immediately. An audit log will record your administrator email and timestamp.
             </p>
-            <input
-              type="text"
-              value={revokeReason}
-              onChange={(e) => setRevokeReason(e.target.value)}
-              placeholder="e.g. Credential superseded by reissue / Academic criteria non-compliance"
-              className="w-full p-2.5 rounded-xl bg-black/60 border border-red-500/30 text-red-200 focus:outline-none text-xs"
-            />
+            <div>
+              <label className="text-slate-300 block mb-1">Reason for Revocation *</label>
+              <input
+                type="text"
+                value={revokeReason}
+                onChange={(e) => setRevokeReason(e.target.value)}
+                placeholder="e.g. Failure to complete mandatory deliverables, code plagiarism, academic disciplinary action"
+                className="w-full p-2 rounded-xl bg-black/40 border border-white/10 text-white"
+              />
+            </div>
             <div className="flex justify-end gap-2">
-              <button
-                onClick={() => setIsRevoking(false)}
-                className="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleRevoke}
-                disabled={revokeLoading}
-                className="px-4 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer"
-              >
+              <button onClick={() => setIsRevoking(false)} className="px-3 py-1.5 text-slate-400">Cancel</button>
+              <button onClick={handleRevoke} disabled={revokeLoading} className="px-4 py-1.5 bg-red-500 text-white font-bold rounded-xl cursor-pointer">
                 {revokeLoading ? 'Revoking...' : 'Confirm Revocation'}
               </button>
             </div>
@@ -293,107 +295,136 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
         {/* CERTIFICATE PREVIEW CANVAS (SCROLLABLE CONTAINER) */}
         <div className="flex-1 overflow-auto py-4 flex justify-center bg-slate-950/70 rounded-2xl p-2 sm:p-6 border border-white/5">
           
-          {/* THE OFFICIAL LANDSCAPE A4 CERTIFICATE (1123px x 794px) */}
+          {/* THE OFFICIAL LANDSCAPE A4 CERTIFICATE (1080px x 760px) */}
           <div
             ref={certRef}
-            className="w-[1050px] h-[740px] bg-white text-slate-900 p-12 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[12px] border-[#05070f] box-border"
-            style={{ width: '1050px', height: '740px' }}
+            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 p-10 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[12px] border-[#030712] box-border overflow-hidden"
+            style={{ width: '1080px', height: '760px' }}
           >
-            {/* INNER LUXURY DOUBLE BORDER & CORNER NOTCHES */}
-            <div className="absolute inset-2 border-2 border-cyan-500 pointer-events-none" />
-            <div className="absolute inset-3 border border-slate-300 pointer-events-none" />
-            <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-cyan-600" />
-            <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-cyan-600" />
-            <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-cyan-600" />
-            <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-cyan-600" />
+            {/* MULTI-TIER CYBER SECURITY BORDERS */}
+            <div className="absolute inset-2 border-2 border-[#00f0ff] pointer-events-none shadow-[0_0_10px_rgba(0,240,255,0.4)]" />
+            <div className="absolute inset-3 border border-slate-300/80 pointer-events-none" />
+            
+            {/* PRECISION CYBER CORNER BRACKETS */}
+            <div className="absolute top-4 left-4 w-7 h-7 border-t-[3px] border-l-[3px] border-cyan-500 pointer-events-none" />
+            <div className="absolute top-4 right-4 w-7 h-7 border-t-[3px] border-r-[3px] border-cyan-500 pointer-events-none" />
+            <div className="absolute bottom-4 left-4 w-7 h-7 border-b-[3px] border-l-[3px] border-cyan-500 pointer-events-none" />
+            <div className="absolute bottom-4 right-4 w-7 h-7 border-b-[3px] border-r-[3px] border-cyan-500 pointer-events-none" />
+
+            {/* SUBTLE BACKGROUND WATERMARK EMBLEM (3D CYBER EYE AT 3% OPACITY) */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.035] select-none z-0">
+              <img src="/ir-logo.png" alt="Security Watermark" className="w-[420px] h-[420px] object-contain filter grayscale" />
+            </div>
 
             {/* REVOCATION WATERMARK OVERLAY */}
             {isRevoked && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-30">
                 <div className="transform -rotate-25 border-8 border-red-600 text-red-600 px-12 py-4 rounded-3xl font-black text-6xl tracking-widest opacity-40 font-mono">
                   REVOKED CREDENTIAL
                 </div>
               </div>
             )}
 
-            {/* 1. TOP HEADER & LOGO LOCKUP */}
-            <div className="flex items-center justify-between border-b-2 border-cyan-500 pb-4">
-              <div className="flex items-center gap-4">
-                <img src="/ir-logo.png" alt="IR InfoTech" className="w-16 h-16 object-contain" />
-                <div>
-                  <h1 className="text-3xl font-black tracking-wider text-slate-950" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                    IR INFOTECH
-                  </h1>
-                  <p className="text-xs font-bold tracking-[0.3em] text-cyan-600 uppercase" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                    IDEAS | INNOVATION | IMPACT
+            {/* 1. TOP HEADER & OFFICIAL BRAND LOCKUP */}
+            <div className="relative z-10 flex items-center justify-between border-b-2 border-cyan-500/80 pb-3">
+              {/* Brand Lockup */}
+              <div className="flex items-center gap-3.5">
+                <img src="/ir-logo.png" alt="IR InfoTech" className="w-13 h-13 object-contain drop-shadow-[0_0_8px_#00f0ff]" />
+                <div className="w-[1.5px] h-10 bg-gradient-to-b from-transparent via-cyan-400 to-transparent" />
+                <div className="flex flex-col">
+                  <div className="flex items-baseline font-tech">
+                    <span className="text-2xl italic font-black text-cyan-600 tracking-tight">IR</span>
+                    <span className="text-2xl font-black text-slate-950 tracking-tight ml-1.5">InfoTech</span>
+                  </div>
+                  <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent my-0.5" />
+                  <p className="text-[9px] font-sub uppercase font-bold text-slate-600 tracking-[0.22em]">
+                    IDEAS <span className="text-cyan-500">|</span> INNOVATION <span className="text-cyan-500">|</span> IMPACT
                   </p>
                 </div>
               </div>
-              <div className="text-right text-xs text-slate-600">
-                <p className="font-semibold text-slate-900">Enterprise Tech & Systems</p>
-                <p className="font-mono text-cyan-700 font-bold">ID: {certificateId}</p>
-                <p>Issue Date: {formatDate(issueDate)}</p>
+
+              {/* Right: Security Credentials */}
+              <div className="flex items-center gap-4 text-right">
+                <div className="space-y-0.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30">
+                    <ShieldCheck className="w-3 h-3 text-cyan-400" />
+                    {certificateId}
+                  </div>
+                  <p className="text-[10px] text-slate-600 font-semibold">
+                    Date of Issue: <span className="text-slate-900 font-bold">{formatDate(issueDate)}</span>
+                  </p>
+                </div>
+                <img
+                  src="/udyam-badge-clean.png"
+                  alt="Udyam Registered Enterprise"
+                  className="h-11 object-contain drop-shadow-xs"
+                />
               </div>
             </div>
 
-            {/* 2. CERTIFICATE CORE TITLES & RECIPIENT */}
-            <div className="text-center my-auto space-y-3 px-8">
-              <div className="inline-block">
-                <span className="text-xs font-bold tracking-[0.35em] text-slate-500 uppercase block mb-1">
-                  OFFICIAL INDUSTRY RECOGNITION
-                </span>
-                <h2 className="text-3xl font-extrabold tracking-widest text-[#05070f] uppercase" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                  CERTIFICATE OF INTERNSHIP
-                </h2>
-                <div className="w-32 h-[3px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto mt-2" />
+            {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
+            <div className="relative z-10 text-center my-auto py-2 space-y-3">
+              
+              {/* Futuristic Title Banner */}
+              <div className="space-y-1">
+                <div className="inline-block px-8 py-1 rounded-full bg-gradient-to-r from-slate-950 via-cyan-950 to-slate-950 border border-cyan-400/60 shadow-sm">
+                  <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.25em] uppercase">
+                    CERTIFICATE OF INTERNSHIP COMPLETION
+                  </h2>
+                </div>
+                <p className="text-[9px] tracking-[0.3em] uppercase text-cyan-800 font-bold">
+                  HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
+                </p>
               </div>
 
-              <p className="text-xs text-slate-500 italic pt-2">
+              {/* Salutation Intro */}
+              <p className="text-xs uppercase tracking-[0.2em] font-bold text-slate-600 pt-1">
                 This is to proudly certify that
               </p>
 
-              {/* CANDIDATE NAME */}
-              <div className="py-1">
-                <h3 className="text-3xl font-black text-slate-950 font-serif tracking-wide border-b border-slate-300 pb-2 inline-block px-10">
+              {/* Candidate Full Name Display */}
+              <div className="py-0.5">
+                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 font-serif tracking-wider border-b-2 border-slate-300 pb-1.5 inline-block px-12">
                   {existingCert?.intern_name || correctedName || intern.full_name}
                 </h3>
               </div>
 
-              {intern.college_name && (
-                <p className="text-xs font-semibold text-slate-700">
-                  of <span className="font-bold text-slate-900">{intern.college_name}</span>
+              {/* CITATION PARAGRAPHS (ELEGANT PARAGRAPH-BASED PROSE WITHOUT COLLEGE) */}
+              <div className="max-w-3xl mx-auto space-y-2 text-justify">
+                <p className="text-xs text-slate-700 leading-relaxed text-center">
+                  has successfully and meritoriously completed an intensive professional industry internship in the domain of{' '}
+                  <strong className="text-slate-950 font-bold underline decoration-cyan-500 decoration-2 underline-offset-4">
+                    {existingCert?.domain || correctedDomain || intern.domain}
+                  </strong>{' '}
+                  at <strong>IR InfoTech</strong>, spanning from <strong>{formatDate(intern.start_date)}</strong> to <strong>{formatDate(intern.end_date)}</strong> ({formatDuration(intern.duration_months)} Program).
                 </p>
-              )}
 
-              {/* CITATION PARAGRAPH */}
-              <p className="text-xs text-slate-700 max-w-2xl mx-auto leading-relaxed pt-1">
-                has successfully and meritoriously completed an intensive industry internship in the domain of{' '}
-                <strong className="text-slate-950 font-bold underline decoration-cyan-500 decoration-2 underline-offset-4">
-                  {existingCert?.domain || correctedDomain || intern.domain}
-                </strong>{' '}
-                from <strong>{formatDate(intern.start_date)}</strong> to <strong>{formatDate(intern.end_date)}</strong> ({intern.duration_months} {parseInt(intern.duration_months, 10) === 1 ? 'Month' : 'Months'} Track) at IR InfoTech.
-              </p>
-              
-              <p className="text-[11px] text-slate-500 max-w-xl mx-auto">
-                During this tenure, the candidate demonstrated exemplary diligence, technical competency, and professional ethics across production-grade engineering initiatives.
-              </p>
+                <p className="text-[11.5px] text-slate-600 leading-relaxed text-center">
+                  Throughout the tenure of this internship, the candidate demonstrated commendable diligence, technical acumen, problem-solving capability, and adherence to production-grade engineering practices. Their active contributions to assigned corporate workflows and collaborative initiatives reflected exemplary professional discipline and technical excellence.
+                </p>
+
+                <p className="text-[11px] text-slate-500 text-center font-medium italic">
+                  We commend their commitment to continuous innovation, technical rigor, and professional integrity, and wish them continued success in all their future professional endeavors.
+                </p>
+              </div>
+
             </div>
 
             {/* 3. SIGNATURES, QR CODE & CORPORATE SEAL SECTION */}
-            <div className="pt-4 border-t border-slate-200">
-              <div className="flex items-end justify-between px-4">
+            <div className="relative z-10 pt-3 border-t border-slate-200">
+              <div className="flex items-end justify-between px-6">
                 
                 {/* VERIFICATION QR CODE */}
                 <div className="flex items-center gap-3">
                   <div className="p-1.5 bg-white border border-slate-300 rounded-lg shadow-sm">
                     <QRCodeSVG
                       value={qrVerificationUrl}
-                      size={64}
+                      size={66}
                       level="H"
                       includeMargin={false}
                     />
                   </div>
-                  <div className="text-[9px] text-slate-600 leading-tight space-y-0.5">
+                  <div className="text-[9px] text-slate-600 leading-tight space-y-0.5 text-left">
                     <p className="font-bold text-slate-900 flex items-center gap-1">
                       <QrCode className="w-3 h-3 text-cyan-600" />
                       Scan to Verify
@@ -407,30 +438,30 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
                   </div>
                 </div>
 
-                {/* CORPORATE EMBOSSED SEAL */}
+                {/* CORPORATE SEAL */}
                 <div className="flex flex-col items-center">
                   <OfficialSeal className="w-24 h-24" />
                 </div>
 
                 {/* AUTHORIZED SIGNATORY */}
                 <div className="text-right space-y-0.5">
-                  <div className="h-14 flex items-end justify-end">
+                  <div className="h-12 flex items-end justify-end">
                     <img
                       src="/ir-signature.png"
                       alt="Authorized Signature"
-                      className="h-12 object-contain filter contrast-125"
+                      className="h-11 object-contain filter contrast-125"
                     />
                   </div>
                   <div className="w-48 border-b border-slate-400 ml-auto pt-1" />
-                  <p className="font-bold text-slate-900 text-xs">Rajesh Lalwani</p>
-                  <p className="text-[10px] text-slate-600 font-medium">Founder & Managing Director</p>
-                  <p className="text-[8.5px] text-slate-500">IR InfoTech • Anand, Gujarat</p>
+                  <p className="font-bold text-slate-950 text-xs font-tech">Rajesh Lalwani</p>
+                  <p className="text-[10px] text-slate-700 font-semibold tracking-wide">Founder & CEO</p>
+                  <p className="text-[9px] text-cyan-800 font-bold">IR InfoTech</p>
                 </div>
 
               </div>
 
-              {/* FOOTER METRIC LINE */}
-              <div className="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-[8px] text-slate-500 font-mono">
+              {/* FOOTER STATUTORY STRIP */}
+              <div className="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between text-[8px] text-slate-500 font-mono tracking-wider">
                 <span>UDYAM REG: UDYAM-GJ-03-0089721</span>
                 <span>AUTHENTICITY VERIFIABLE AT /verify-certificate?id={certificateId}</span>
                 <span>ANAND, GUJARAT, INDIA</span>
