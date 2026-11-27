@@ -231,14 +231,14 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             {/* 2. BODY CONTENT CONTAINER */}
             <div className="px-11 pt-4 pb-2 flex-1 flex flex-col justify-between">
               <div>
-                {/* VIBRANT AQUA-ACCENTED METADATA ROW */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-cyan-500/30">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-50 border border-cyan-300 text-xs">
-                    <span className="text-cyan-900 font-bold">Ref. No.:</span>
+                {/* CLEAN PLAIN METADATA ROW (NO BOXES AROUND REF NO. OR DATE) */}
+                <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-slate-200">
+                  <div className="text-xs text-slate-700">
+                    <span className="font-semibold text-slate-600">Ref. No.: </span>
                     <span className="text-slate-950 font-mono font-bold">{referenceNo}</span>
                   </div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-50 border border-cyan-300 text-xs">
-                    <span className="text-cyan-900 font-bold">Date:</span>
+                  <div className="text-xs text-slate-700">
+                    <span className="font-semibold text-slate-600">Date: </span>
                     <span className="text-slate-950 font-bold">{formatDate(issueDate)}</span>
                   </div>
                 </div>
