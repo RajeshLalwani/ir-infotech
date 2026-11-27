@@ -319,8 +319,8 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. EYE-CATCHY DARK + AQUATIC HEADER BANNER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
-            <div className="relative z-10 bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0">
+            {/* 1. PURE BLACK + AQUATIC DESIGN HEADER BANNER */}
+            <div className="relative z-10 bg-[#000000] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0">
               {/* Architectural Double-Aqua Bottom Trim */}
               <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
               <div className="absolute bottom-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
@@ -378,7 +378,7 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               {/* Right: Security Credential Pill + Issue Date */}
               <div className="relative z-10 flex flex-col items-end gap-1.5 text-right">
-                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#031926] text-[#00f0ff] font-mono text-[11px] font-bold border-[1.5px] border-[#00f0ff]">
+                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#000000] text-[#00f5ff] font-mono text-[11px] font-bold border-[1.5px] border-[#00f5ff]">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#00f0ff]" />
                   <span>{certificateId}</span>
                 </div>
@@ -391,9 +391,9 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
             <div className="relative z-10 px-12 py-3 text-center my-auto space-y-3">
               
-              {/* Vibrant Aquatic Title Banner (Zero Blur) */}
+              {/* Vibrant Aquatic Title Banner (Pure Black + Electric Aqua) */}
               <div className="space-y-1.5">
-                <div className="inline-block px-10 py-2 rounded-full bg-gradient-to-r from-[#021220] via-[#074257] to-[#021220] border-2 border-[#00e5ff] shadow-md">
+                <div className="inline-block px-10 py-2 rounded-full bg-[#000000] border-2 border-[#00f5ff] shadow-md">
                   <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.24em] uppercase">
                     CERTIFICATE OF INTERNSHIP COMPLETION
                   </h2>
@@ -487,8 +487,8 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* EYE-CATCHY DARK + AQUATIC FOOTER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
-              <div className="relative bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden">
+              {/* PURE BLACK + AQUATIC DESIGN FOOTER */}
+              <div className="relative bg-[#000000] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden">
                 {/* Architectural Double-Aqua Top Trim */}
                 <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
                 <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />

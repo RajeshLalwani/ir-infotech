@@ -218,8 +218,8 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. EYE-CATCHY DARK + AQUATIC HEADER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
-            <div className="relative w-full bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917] px-10 pt-5 pb-7 overflow-hidden shrink-0 select-none">
+            {/* 1. PURE BLACK + AQUATIC DESIGN HEADER */}
+            <div className="relative w-full bg-[#000000] px-10 pt-5 pb-7 overflow-hidden shrink-0 select-none">
               {/* Rich Multi-Layer Aquatic Wave & Current SVG */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 155" preserveAspectRatio="none">
                 <defs>
@@ -280,7 +280,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                 </div>
 
                 {/* Chamfered Aquatic-Tech Title Banner */}
-                <div className="px-11 py-1.5 bg-gradient-to-r from-[#021420] via-[#074357] to-[#021420] border-2 border-[#00f5ff] rounded-full shadow-md">
+                <div className="px-11 py-1.5 bg-[#000000] border-2 border-[#00f5ff] rounded-full shadow-md">
                   <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
                     INTERNSHIP OFFER LETTER
                   </h1>
@@ -393,8 +393,8 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. EYE-CATCHY DARK + AQUATIC FOOTER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
-            <div className="relative w-full bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917] px-8 pt-4 pb-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
+            {/* 4. PURE BLACK + AQUATIC DESIGN FOOTER */}
+            <div className="relative w-full bg-[#000000] px-8 pt-4 pb-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
               {/* Architectural Double-Aqua Top Trim */}
               <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
               <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
