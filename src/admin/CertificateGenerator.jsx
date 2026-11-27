@@ -319,31 +319,22 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. ENHANCED PURE BLACK HEADER WITH LARGER LOGO/TEXT & AQUATIC IT NEURAL NETWORK */}
-            <div className="relative z-10 bg-[#000000] px-10 py-4.5 flex items-center justify-between overflow-hidden shrink-0 border-b-[2.5px] border-[#06b6d4]">
+            {/* 1. ENHANCED PURE BLACK HEADER WITH BLENDED AQUATIC WAVES + NEURAL NETWORK */}
+            <div className="relative z-10 bg-[#000000] px-10 py-4.5 flex items-center justify-between overflow-hidden shrink-0 border-b-[2px] border-[#00e5ff]">
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 116" preserveAspectRatio="none">
                 <defs>
-                  <radialGradient id="certNeuronL" cx="15%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
-                    <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-                  </radialGradient>
-                  <radialGradient id="certNeuronR" cx="85%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
-                    <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-                  </radialGradient>
-                  <filter id="waveGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="1.6" result="blur" />
-                    <feMerge>
-                      <feMergeNode in="blur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
+                  <linearGradient id="certWaveBlend1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.3" />
+                    <stop offset="40%" stopColor="#0891b2" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.3" />
+                  </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="1080" height="116" fill="url(#certNeuronL)" />
-                <rect x="0" y="0" width="1080" height="116" fill="url(#certNeuronR)" />
+                {/* Blended Aquatic Waves */}
+                <path d="M0,72 C240,14 440,100 680,52 C850,18 970,80 1080,44 L1080,116 L0,116 Z" fill="url(#certWaveBlend1)" />
+                <path d="M0,70 C240,12 440,98 680,50 C850,16 970,78 1080,42" fill="none" stroke="#00e5ff" strokeWidth="1.4" strokeOpacity="0.65" />
 
-                {/* Structured Neural Network Synaptic Mesh */}
-                <g stroke="#06b6d4" strokeOpacity="0.5" strokeWidth="1" fill="none">
+                {/* Blended Neural Network Synaptic Mesh */}
+                <g stroke="#22d3ee" strokeOpacity="0.48" strokeWidth="1" fill="none">
                   <line x1="430" y1="22" x2="495" y2="58" />
                   <line x1="495" y1="58" x2="565" y2="26" />
                   <line x1="495" y1="58" x2="530" y2="96" />
@@ -355,7 +346,7 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
                   <polyline points="1080,46 1020,46 995,76 950,76" stroke="#00f0ff" strokeOpacity="0.45" />
                   <line x1="1040" y1="18" x2="995" y2="76" />
                 </g>
-                <g filter="url(#waveGlow)">
+                <g>
                   <circle cx="430" cy="22" r="2.4" fill="#06b6d4" />
                   <circle cx="495" cy="58" r="3.5" fill="#00f0ff" />
                   <circle cx="565" cy="26" r="2.6" fill="#22d3ee" />
@@ -495,25 +486,41 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* ENHANCED PURE BLACK FOOTER WITH AQUATIC NEURONS & AQUATIC DIVIDER LINES */}
-              <div className="relative bg-[#000000] px-10 pt-3.5 pb-3 text-white overflow-hidden border-t-[2.5px] border-[#06b6d4]">
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
-                  <g stroke="#06b6d4" strokeOpacity="0.48" strokeWidth="1" fill="none">
-                    <line x1="20" y1="14" x2="70" y2="36" />
-                    <line x1="70" y1="36" x2="125" y2="16" />
-                    <line x1="70" y1="36" x2="105" y2="52" />
-                    <line x1="1060" y1="14" x2="1010" y2="36" />
-                    <line x1="1010" y1="36" x2="955" y2="16" />
-                    <line x1="1010" y1="36" x2="975" y2="52" />
+              {/* CHAMFERED STEPPED CYBER FOOTER (BLENDED WAVES + NEURONS, ZERO GLOW HALO) */}
+              <div className="relative bg-transparent px-10 pt-5 pb-3 text-white overflow-hidden">
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 68" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="certFtrBlend" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.3" />
+                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
+                      <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.3" />
+                    </linearGradient>
+                  </defs>
+                  {/* Stepped Chamfered Pure Black Cradle */}
+                  <path d="M0,4 L88,4 L110,15 L970,15 L992,4 L1080,4 L1080,68 L0,68 Z" fill="#000000" />
+                  {/* Blended Aquatic Waves */}
+                  <path d="M0,42 C240,12 480,56 740,24 C900,6 1000,36 1080,18 L1080,68 L0,68 Z" fill="url(#certFtrBlend)" />
+                  <path d="M0,40 C240,10 480,54 740,22 C900,4 1000,34 1080,16" fill="none" stroke="#00e5ff" strokeWidth="1.2" strokeOpacity="0.55" />
+                  {/* Blended Aquatic Neurons */}
+                  <g stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1" fill="none">
+                    <line x1="20" y1="22" x2="70" y2="44" />
+                    <line x1="70" y1="44" x2="125" y2="24" />
+                    <line x1="70" y1="44" x2="105" y2="58" />
+                    <line x1="1060" y1="22" x2="1010" y2="44" />
+                    <line x1="1010" y1="44" x2="955" y2="24" />
+                    <line x1="1010" y1="44" x2="975" y2="58" />
                   </g>
-                  <g filter="url(#waveGlow)">
-                    <circle cx="20" cy="14" r="2.2" fill="#00f0ff" />
-                    <circle cx="70" cy="36" r="2.8" fill="#00f0ff" />
-                    <circle cx="125" cy="16" r="2" fill="#22d3ee" />
-                    <circle cx="1060" cy="14" r="2.2" fill="#00f0ff" />
-                    <circle cx="1010" cy="36" r="2.8" fill="#00f0ff" />
-                    <circle cx="955" cy="16" r="2" fill="#22d3ee" />
+                  <g>
+                    <circle cx="20" cy="22" r="2.2" fill="#00f0ff" />
+                    <circle cx="70" cy="44" r="2.8" fill="#00f0ff" />
+                    <circle cx="125" cy="24" r="2" fill="#22d3ee" />
+                    <circle cx="1060" cy="22" r="2.2" fill="#00f0ff" />
+                    <circle cx="1010" cy="44" r="2.8" fill="#00f0ff" />
+                    <circle cx="955" cy="24" r="2" fill="#22d3ee" />
                   </g>
+                  {/* Crisp Double Stepped Top Border (Zero Glow) */}
+                  <polyline points="0,4 88,4 110,15 970,15 992,4 1080,4" fill="none" stroke="#00e5ff" strokeWidth="2.2" />
+                  <polyline points="0,8 86,8 108,19 972,19 994,8 1080,8" fill="none" stroke="#0891b2" strokeWidth="1" />
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-3.5">
