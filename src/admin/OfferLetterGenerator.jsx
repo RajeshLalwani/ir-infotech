@@ -218,21 +218,21 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. PURE BLACK HEADER WITH AQUATIC NEURAL NETWORK & IT CIRCUIT DESIGN */}
-            <div className="relative w-full bg-[#000000] px-10 pt-5 pb-6 border-b-[2px] border-[#0891b2] overflow-hidden shrink-0 select-none">
-              {/* Aquatic Neural Network (Neurons, Synapses & Circuit Traces) */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 150" preserveAspectRatio="none">
+            {/* 1. ENHANCED PURE BLACK HEADER WITH LARGER LOGO/TEXT & AQUATIC IT NEURAL NETWORK */}
+            <div className="relative w-full bg-[#000000] px-10 pt-6 pb-7 border-b-[2.5px] border-[#06b6d4] overflow-hidden shrink-0 select-none">
+              {/* Structured Aquatic IT Neural Network & Circuit Topology */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 166" preserveAspectRatio="none">
                 <defs>
-                  <radialGradient id="neuronFadeL" cx="15%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
+                  <radialGradient id="neuronFadeL" cx="14%" cy="50%" r="36%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.18" />
                     <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                   </radialGradient>
-                  <radialGradient id="neuronFadeR" cx="85%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
+                  <radialGradient id="neuronFadeR" cx="86%" cy="50%" r="36%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.18" />
                     <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                   </radialGradient>
                   <filter id="neuronGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="1.8" result="blur" />
+                    <feGaussianBlur stdDeviation="1.6" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
@@ -240,95 +240,95 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                   </filter>
                 </defs>
 
-                <rect x="0" y="0" width="794" height="150" fill="url(#neuronFadeL)" />
-                <rect x="0" y="0" width="794" height="150" fill="url(#neuronFadeR)" />
+                <rect x="0" y="0" width="794" height="166" fill="url(#neuronFadeL)" />
+                <rect x="0" y="0" width="794" height="166" fill="url(#neuronFadeR)" />
 
-                {/* Left Neural Network / IT Synaptic Mesh */}
-                <g stroke="#06b6d4" strokeOpacity="0.55" strokeWidth="1" fill="none">
-                  <line x1="25" y1="22" x2="78" y2="48" />
-                  <line x1="25" y1="22" x2="48" y2="82" />
-                  <line x1="78" y1="48" x2="142" y2="30" />
-                  <line x1="78" y1="48" x2="118" y2="95" />
-                  <line x1="78" y1="48" x2="48" y2="82" />
-                  <line x1="48" y1="82" x2="118" y2="95" />
-                  <line x1="48" y1="82" x2="28" y2="128" />
-                  <line x1="118" y1="95" x2="178" y2="68" />
-                  <line x1="118" y1="95" x2="152" y2="132" />
-                  <line x1="142" y1="30" x2="178" y2="68" />
-                  <line x1="142" y1="30" x2="215" y2="24" strokeOpacity="0.3" />
-                  <line x1="178" y1="68" x2="232" y2="98" strokeOpacity="0.25" />
-                  {/* PCB Circuit Traces */}
-                  <polyline points="0,58 32,58 48,82" stroke="#00e5ff" strokeOpacity="0.45" />
-                  <polyline points="0,110 68,110 92,134 152,132" stroke="#0891b2" strokeOpacity="0.4" />
+                {/* Left Multi-Layer IT Neural Mesh & Circuit Traces */}
+                <g stroke="#06b6d4" strokeOpacity="0.58" strokeWidth="1" fill="none">
+                  <line x1="22" y1="24" x2="76" y2="52" />
+                  <line x1="22" y1="24" x2="46" y2="88" />
+                  <line x1="76" y1="52" x2="144" y2="30" />
+                  <line x1="76" y1="52" x2="118" y2="102" />
+                  <line x1="76" y1="52" x2="46" y2="88" />
+                  <line x1="46" y1="88" x2="118" y2="102" />
+                  <line x1="46" y1="88" x2="26" y2="138" />
+                  <line x1="118" y1="102" x2="180" y2="70" />
+                  <line x1="118" y1="102" x2="152" y2="142" />
+                  <line x1="144" y1="30" x2="180" y2="70" />
+                  <line x1="144" y1="30" x2="222" y2="26" strokeOpacity="0.32" />
+                  <line x1="180" y1="70" x2="236" y2="106" strokeOpacity="0.26" />
+                  {/* Precision PCB Traces */}
+                  <polyline points="0,58 30,58 46,88" stroke="#00f0ff" strokeOpacity="0.48" />
+                  <polyline points="0,118 68,118 94,142 152,142" stroke="#0891b2" strokeOpacity="0.42" />
+                  <polyline points="0,24 22,24" stroke="#00f0ff" strokeOpacity="0.42" />
                 </g>
-                {/* Left Neuron Nodes */}
                 <g filter="url(#neuronGlow)">
-                  <circle cx="25" cy="22" r="3.2" fill="#00e5ff" />
-                  <circle cx="78" cy="48" r="4.2" fill="#00f0ff" />
-                  <circle cx="48" cy="82" r="3" fill="#22d3ee" />
-                  <circle cx="142" cy="30" r="2.8" fill="#00e5ff" />
-                  <circle cx="118" cy="95" r="3.6" fill="#06b6d4" />
-                  <circle cx="178" cy="68" r="2.5" fill="#67e8f9" />
-                  <circle cx="28" cy="128" r="2.4" fill="#00e5ff" />
-                  <circle cx="152" cy="132" r="2.2" fill="#22d3ee" />
-                  <circle cx="215" cy="24" r="1.8" fill="#06b6d4" fillOpacity="0.6" />
+                  <circle cx="22" cy="24" r="3.4" fill="#00f0ff" />
+                  <circle cx="76" cy="52" r="4.5" fill="#00f0ff" />
+                  <circle cx="46" cy="88" r="3.2" fill="#22d3ee" />
+                  <circle cx="144" cy="30" r="3" fill="#00e5ff" />
+                  <circle cx="118" cy="102" r="3.8" fill="#06b6d4" />
+                  <circle cx="180" cy="70" r="2.6" fill="#67e8f9" />
+                  <circle cx="26" cy="138" r="2.6" fill="#00f0ff" />
+                  <circle cx="152" cy="142" r="2.4" fill="#22d3ee" />
+                  <circle cx="222" cy="26" r="1.8" fill="#06b6d4" fillOpacity="0.65" />
                 </g>
 
-                {/* Right Neural Network / IT Synaptic Mesh */}
-                <g stroke="#06b6d4" strokeOpacity="0.55" strokeWidth="1" fill="none">
-                  <line x1="769" y1="22" x2="716" y2="48" />
-                  <line x1="769" y1="22" x2="746" y2="82" />
-                  <line x1="716" y1="48" x2="652" y2="30" />
-                  <line x1="716" y1="48" x2="676" y2="95" />
-                  <line x1="716" y1="48" x2="746" y2="82" />
-                  <line x1="746" y1="82" x2="676" y2="95" />
-                  <line x1="746" y1="82" x2="766" y2="128" />
-                  <line x1="676" y1="95" x2="616" y2="68" />
-                  <line x1="676" y1="95" x2="642" y2="132" />
-                  <line x1="652" y1="30" x2="616" y2="68" />
-                  <line x1="652" y1="30" x2="579" y2="24" strokeOpacity="0.3" />
-                  <line x1="616" y1="68" x2="562" y2="98" strokeOpacity="0.25" />
-                  {/* PCB Circuit Traces */}
-                  <polyline points="794,58 762,58 746,82" stroke="#00e5ff" strokeOpacity="0.45" />
-                  <polyline points="794,110 726,110 702,134 642,132" stroke="#0891b2" strokeOpacity="0.4" />
+                {/* Right Multi-Layer IT Neural Mesh & Circuit Traces */}
+                <g stroke="#06b6d4" strokeOpacity="0.58" strokeWidth="1" fill="none">
+                  <line x1="772" y1="24" x2="718" y2="52" />
+                  <line x1="772" y1="24" x2="748" y2="88" />
+                  <line x1="718" y1="52" x2="650" y2="30" />
+                  <line x1="718" y1="52" x2="676" y2="102" />
+                  <line x1="718" y1="52" x2="748" y2="88" />
+                  <line x1="748" y1="88" x2="676" y2="102" />
+                  <line x1="748" y1="88" x2="768" y2="138" />
+                  <line x1="676" y1="102" x2="614" y2="70" />
+                  <line x1="676" y1="102" x2="642" y2="142" />
+                  <line x1="650" y1="30" x2="614" y2="70" />
+                  <line x1="650" y1="30" x2="572" y2="26" strokeOpacity="0.32" />
+                  <line x1="614" y1="70" x2="558" y2="106" strokeOpacity="0.26" />
+                  {/* Precision PCB Traces */}
+                  <polyline points="794,58 764,58 748,88" stroke="#00f0ff" strokeOpacity="0.48" />
+                  <polyline points="794,118 726,118 700,142 642,142" stroke="#0891b2" strokeOpacity="0.42" />
+                  <polyline points="794,24 772,24" stroke="#00f0ff" strokeOpacity="0.42" />
                 </g>
-                {/* Right Neuron Nodes */}
                 <g filter="url(#neuronGlow)">
-                  <circle cx="769" cy="22" r="3.2" fill="#00e5ff" />
-                  <circle cx="716" cy="48" r="4.2" fill="#00f0ff" />
-                  <circle cx="746" cy="82" r="3" fill="#22d3ee" />
-                  <circle cx="652" cy="30" r="2.8" fill="#00e5ff" />
-                  <circle cx="676" cy="95" r="3.6" fill="#06b6d4" />
-                  <circle cx="616" cy="68" r="2.5" fill="#67e8f9" />
-                  <circle cx="766" cy="128" r="2.4" fill="#00e5ff" />
-                  <circle cx="642" cy="132" r="2.2" fill="#22d3ee" />
-                  <circle cx="579" cy="24" r="1.8" fill="#06b6d4" fillOpacity="0.6" />
+                  <circle cx="772" cy="24" r="3.4" fill="#00f0ff" />
+                  <circle cx="718" cy="52" r="4.5" fill="#00f0ff" />
+                  <circle cx="748" cy="88" r="3.2" fill="#22d3ee" />
+                  <circle cx="650" cy="30" r="3" fill="#00e5ff" />
+                  <circle cx="676" cy="102" r="3.8" fill="#06b6d4" />
+                  <circle cx="614" cy="70" r="2.6" fill="#67e8f9" />
+                  <circle cx="768" cy="138" r="2.6" fill="#00f0ff" />
+                  <circle cx="642" cy="142" r="2.4" fill="#22d3ee" />
+                  <circle cx="572" cy="26" r="1.8" fill="#06b6d4" fillOpacity="0.65" />
                 </g>
               </svg>
 
               <div className="relative z-10 flex flex-col items-center">
-                {/* Official Logo Lockup (Aquatic Logo + Crisp White Text) */}
-                <div className="flex items-center gap-4 mb-3.5">
-                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
-                  <div className="w-[1.5px] h-11 bg-[#00e5ff]" />
+                {/* Enlarged Official Logo Lockup (Aquatic IR + Crisp White InfoTech) */}
+                <div className="flex items-center gap-5 mb-4">
+                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-[72px] h-[72px] object-contain" />
+                  <div className="w-[2px] h-14 bg-[#00f0ff]" />
                   <div className="flex flex-col">
                     <div className="flex items-baseline font-tech tracking-normal">
-                      <span className="text-[26px] italic font-black text-[#00e5ff]">IR</span>
-                      <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
+                      <span className="text-[34px] leading-none italic font-black text-[#00f0ff]">IR</span>
+                      <span className="text-[34px] leading-none italic font-black text-white ml-2">InfoTech</span>
                     </div>
-                    <div className="w-full h-[1.5px] bg-[#00e5ff] my-0.5" />
-                    <p className="text-[9px] font-sub uppercase font-bold text-white tracking-[0.26em]">
-                      IDEAS <span className="text-[#00e5ff]">|</span> INNOVATION <span className="text-[#00e5ff]">|</span> IMPACT
+                    <div className="w-full h-[2px] bg-[#00f0ff] my-1" />
+                    <p className="text-[10.5px] font-sub uppercase font-bold text-white tracking-[0.28em]">
+                      IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
                     </p>
                   </div>
                 </div>
 
-                {/* Clean Title Banner (No Flanking Dividing Lines) */}
+                {/* Clean Title Banner */}
                 <div
-                  className="px-11 py-1.5 bg-[#000000] border-[1.5px] border-[#00e5ff]"
+                  className="px-12 py-1.5 bg-[#000000] border-[1.5px] border-[#00f0ff]"
                   style={{ clipPath: 'polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%)' }}
                 >
-                  <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
+                  <h1 className="text-[15px] font-black text-white font-tech tracking-[0.26em] uppercase">
                     INTERNSHIP OFFER LETTER
                   </h1>
                 </div>
@@ -436,59 +436,65 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. PURE BLACK FOOTER WITH AQUATIC NEURONS & WHITE TEXT (NO DIVIDING LINE) */}
-            <div className="relative w-full bg-[#000000] border-t-[2px] border-[#0891b2] px-8 py-4 text-white shrink-0 select-none overflow-hidden">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 74" preserveAspectRatio="none">
-                <g stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1" fill="none">
-                  <line x1="18" y1="16" x2="62" y2="38" />
-                  <line x1="18" y1="16" x2="36" y2="58" />
-                  <line x1="62" y1="38" x2="108" y2="20" />
-                  <line x1="62" y1="38" x2="94" y2="62" />
-                  <line x1="36" y1="58" x2="94" y2="62" />
-                  <line x1="776" y1="16" x2="732" y2="38" />
-                  <line x1="776" y1="16" x2="758" y2="58" />
-                  <line x1="732" y1="38" x2="686" y2="20" />
-                  <line x1="732" y1="38" x2="700" y2="62" />
-                  <line x1="758" y1="58" x2="700" y2="62" />
+            {/* 4. ENHANCED PURE BLACK FOOTER WITH AQUATIC NEURONS & AQUATIC DIVIDER LINES */}
+            <div className="relative w-full bg-[#000000] border-t-[2.5px] border-[#06b6d4] px-9 py-4 text-white shrink-0 select-none overflow-hidden">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 78" preserveAspectRatio="none">
+                <g stroke="#06b6d4" strokeOpacity="0.48" strokeWidth="1" fill="none">
+                  <line x1="16" y1="16" x2="58" y2="40" />
+                  <line x1="16" y1="16" x2="34" y2="62" />
+                  <line x1="58" y1="40" x2="104" y2="20" />
+                  <line x1="58" y1="40" x2="90" y2="64" />
+                  <line x1="34" y1="62" x2="90" y2="64" />
+                  <polyline points="0,40 58,40" stroke="#00f0ff" strokeOpacity="0.4" />
+                  <line x1="778" y1="16" x2="736" y2="40" />
+                  <line x1="778" y1="16" x2="760" y2="62" />
+                  <line x1="736" y1="40" x2="690" y2="20" />
+                  <line x1="736" y1="40" x2="704" y2="64" />
+                  <line x1="760" y1="62" x2="704" y2="64" />
+                  <polyline points="794,40 736,40" stroke="#00f0ff" strokeOpacity="0.4" />
                 </g>
                 <g filter="url(#neuronGlow)">
-                  <circle cx="18" cy="16" r="2.5" fill="#00e5ff" />
-                  <circle cx="62" cy="38" r="3" fill="#00f0ff" />
-                  <circle cx="36" cy="58" r="2.2" fill="#22d3ee" />
-                  <circle cx="108" cy="20" r="2" fill="#06b6d4" />
-                  <circle cx="776" cy="16" r="2.5" fill="#00e5ff" />
-                  <circle cx="732" cy="38" r="3" fill="#00f0ff" />
-                  <circle cx="758" cy="58" r="2.2" fill="#22d3ee" />
-                  <circle cx="686" cy="20" r="2" fill="#06b6d4" />
+                  <circle cx="16" cy="16" r="2.6" fill="#00f0ff" />
+                  <circle cx="58" cy="40" r="3.2" fill="#00f0ff" />
+                  <circle cx="34" cy="62" r="2.2" fill="#22d3ee" />
+                  <circle cx="104" cy="20" r="2" fill="#06b6d4" />
+                  <circle cx="778" cy="16" r="2.6" fill="#00f0ff" />
+                  <circle cx="736" cy="40" r="3.2" fill="#00f0ff" />
+                  <circle cx="760" cy="62" r="2.2" fill="#22d3ee" />
+                  <circle cx="690" cy="20" r="2" fill="#06b6d4" />
                 </g>
               </svg>
 
-              <div className="relative z-10 space-y-1.5 text-[10px] text-white">
-                <div className="flex items-center justify-between">
+              <div className="relative z-10 space-y-2 text-[10px] text-white">
+                <div className="flex items-center justify-between border-b border-[#06b6d4]/45 pb-2">
                   <span className="flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-[#00e5ff]" />
+                    <Globe className="w-3.5 h-3.5 text-[#00f0ff]" />
                     <span>https://ir-infotech-three.vercel.app/</span>
                   </span>
+                  <span className="text-[#06b6d4] font-bold select-none">|</span>
                   <span className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#00e5ff]" />
+                    <Mail className="w-3.5 h-3.5 text-[#00f0ff]" />
                     <span>info.irinfotech@gmail.com</span>
                   </span>
+                  <span className="text-[#06b6d4] font-bold select-none">|</span>
                   <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#00e5ff]" />
+                    <Phone className="w-3.5 h-3.5 text-[#00f0ff]" />
                     <span>+91 84889 84951</span>
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[9.5px] text-slate-200">
+                <div className="flex items-center justify-between text-[9.5px] text-slate-100">
                   <span className="flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-[#00e5ff]" />
+                    <MapPin className="w-3 h-3 text-[#00f0ff]" />
                     <span>Anand, Gujarat, India</span>
                   </span>
+                  <span className="text-[#06b6d4] font-bold select-none">|</span>
                   <span className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3 h-3 text-[#00e5ff]" />
+                    <ShieldCheck className="w-3 h-3 text-[#00f0ff]" />
                     <span>Udyam Registered Enterprise</span>
                   </span>
+                  <span className="text-[#06b6d4] font-bold select-none">|</span>
                   <span className="font-mono text-white">
-                    Udyam Registration No.: <strong className="text-[#00e5ff]">UDYAM-GJ-03-0089721</strong>
+                    Udyam Registration No.: <strong className="text-[#00f0ff]">UDYAM-GJ-03-0089721</strong>
                   </span>
                 </div>
               </div>

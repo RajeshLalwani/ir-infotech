@@ -319,66 +319,66 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. PURE BLACK HEADER WITH AQUATIC NEURAL NETWORK & IT CIRCUIT DESIGN */}
-            <div className="relative z-10 bg-[#000000] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0 border-b-[2px] border-[#0891b2]">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 112" preserveAspectRatio="none">
+            {/* 1. ENHANCED PURE BLACK HEADER WITH LARGER LOGO/TEXT & AQUATIC IT NEURAL NETWORK */}
+            <div className="relative z-10 bg-[#000000] px-10 py-4.5 flex items-center justify-between overflow-hidden shrink-0 border-b-[2.5px] border-[#06b6d4]">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 116" preserveAspectRatio="none">
                 <defs>
                   <radialGradient id="certNeuronL" cx="15%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.15" />
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
                     <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                   </radialGradient>
                   <radialGradient id="certNeuronR" cx="85%" cy="50%" r="35%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.15" />
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.16" />
                     <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                   </radialGradient>
                   <filter id="waveGlow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="1.8" result="blur" />
+                    <feGaussianBlur stdDeviation="1.6" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
                 </defs>
-                <rect x="0" y="0" width="1080" height="112" fill="url(#certNeuronL)" />
-                <rect x="0" y="0" width="1080" height="112" fill="url(#certNeuronR)" />
+                <rect x="0" y="0" width="1080" height="116" fill="url(#certNeuronL)" />
+                <rect x="0" y="0" width="1080" height="116" fill="url(#certNeuronR)" />
 
-                {/* Center-Left & Right Neural Network Synaptic Mesh */}
-                <g stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1" fill="none">
-                  <line x1="420" y1="20" x2="485" y2="55" />
-                  <line x1="485" y1="55" x2="555" y2="26" />
-                  <line x1="485" y1="55" x2="520" y2="92" />
-                  <line x1="555" y1="26" x2="625" y2="64" />
-                  <line x1="520" y1="92" x2="625" y2="64" />
-                  <line x1="625" y1="64" x2="700" y2="30" />
-                  <line x1="625" y1="64" x2="680" y2="94" />
-                  <line x1="700" y1="30" x2="765" y2="58" />
-                  <polyline points="1080,45 1020,45 995,72 950,72" stroke="#00e5ff" strokeOpacity="0.4" />
-                  <line x1="1040" y1="18" x2="995" y2="72" />
+                {/* Structured Neural Network Synaptic Mesh */}
+                <g stroke="#06b6d4" strokeOpacity="0.5" strokeWidth="1" fill="none">
+                  <line x1="430" y1="22" x2="495" y2="58" />
+                  <line x1="495" y1="58" x2="565" y2="26" />
+                  <line x1="495" y1="58" x2="530" y2="96" />
+                  <line x1="565" y1="26" x2="635" y2="66" />
+                  <line x1="530" y1="96" x2="635" y2="66" />
+                  <line x1="635" y1="66" x2="710" y2="30" />
+                  <line x1="635" y1="66" x2="690" y2="98" />
+                  <line x1="710" y1="30" x2="775" y2="60" />
+                  <polyline points="1080,46 1020,46 995,76 950,76" stroke="#00f0ff" strokeOpacity="0.45" />
+                  <line x1="1040" y1="18" x2="995" y2="76" />
                 </g>
                 <g filter="url(#waveGlow)">
-                  <circle cx="420" cy="20" r="2.2" fill="#06b6d4" />
-                  <circle cx="485" cy="55" r="3.2" fill="#00e5ff" />
-                  <circle cx="555" cy="26" r="2.5" fill="#22d3ee" />
-                  <circle cx="520" cy="92" r="2.2" fill="#06b6d4" />
-                  <circle cx="625" cy="64" r="3.5" fill="#00f0ff" />
-                  <circle cx="700" cy="30" r="2.5" fill="#22d3ee" />
-                  <circle cx="765" cy="58" r="2.2" fill="#06b6d4" />
-                  <circle cx="995" cy="72" r="3" fill="#00e5ff" />
-                  <circle cx="1040" cy="18" r="2.4" fill="#22d3ee" />
+                  <circle cx="430" cy="22" r="2.4" fill="#06b6d4" />
+                  <circle cx="495" cy="58" r="3.5" fill="#00f0ff" />
+                  <circle cx="565" cy="26" r="2.6" fill="#22d3ee" />
+                  <circle cx="530" cy="96" r="2.4" fill="#06b6d4" />
+                  <circle cx="635" cy="66" r="3.8" fill="#00f0ff" />
+                  <circle cx="710" cy="30" r="2.6" fill="#22d3ee" />
+                  <circle cx="775" cy="60" r="2.4" fill="#06b6d4" />
+                  <circle cx="995" cy="76" r="3.2" fill="#00f0ff" />
+                  <circle cx="1040" cy="18" r="2.5" fill="#22d3ee" />
                 </g>
               </svg>
 
-              {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
-              <div className="relative z-10 flex items-center gap-4">
-                <img src="/ir-logo.png" alt="IR InfoTech" className="w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(0,245,255,0.6)]" />
-                <div className="w-[1.5px] h-11 bg-[#00e5ff]" />
+              {/* Left: Enlarged Official 3D Cyber Eye Emblem + Brand Lockup (Aquatic IR + White InfoTech) */}
+              <div className="relative z-10 flex items-center gap-5">
+                <img src="/ir-logo.png" alt="IR InfoTech" className="w-[68px] h-[68px] object-contain" />
+                <div className="w-[2px] h-13 bg-[#00f0ff]" />
                 <div className="flex flex-col">
                   <div className="flex items-baseline font-tech">
-                    <span className="text-2xl italic font-black text-[#00f0ff] tracking-tight">IR</span>
-                    <span className="text-2xl italic font-black text-white tracking-tight ml-1.5">InfoTech</span>
+                    <span className="text-[32px] leading-none italic font-black text-[#00f0ff] tracking-tight">IR</span>
+                    <span className="text-[32px] leading-none italic font-black text-white tracking-tight ml-2">InfoTech</span>
                   </div>
-                  <div className="w-full h-[1.5px] bg-[#00e5ff] my-0.5" />
-                  <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.24em]">
+                  <div className="w-full h-[2px] bg-[#00f0ff] my-1" />
+                  <p className="text-[10px] font-sub uppercase font-bold text-white tracking-[0.26em]">
                     IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
                   </p>
                 </div>
@@ -495,10 +495,10 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* PURE BLACK FOOTER WITH AQUATIC NEURONS & WHITE TEXT */}
-              <div className="relative bg-[#000000] px-10 pt-3.5 pb-3 text-white overflow-hidden border-t-[2px] border-[#0891b2]">
+              {/* ENHANCED PURE BLACK FOOTER WITH AQUATIC NEURONS & AQUATIC DIVIDER LINES */}
+              <div className="relative bg-[#000000] px-10 pt-3.5 pb-3 text-white overflow-hidden border-t-[2.5px] border-[#06b6d4]">
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
-                  <g stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1" fill="none">
+                  <g stroke="#06b6d4" strokeOpacity="0.48" strokeWidth="1" fill="none">
                     <line x1="20" y1="14" x2="70" y2="36" />
                     <line x1="70" y1="36" x2="125" y2="16" />
                     <line x1="70" y1="36" x2="105" y2="52" />
@@ -507,36 +507,39 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
                     <line x1="1010" y1="36" x2="975" y2="52" />
                   </g>
                   <g filter="url(#waveGlow)">
-                    <circle cx="20" cy="14" r="2.2" fill="#00e5ff" />
+                    <circle cx="20" cy="14" r="2.2" fill="#00f0ff" />
                     <circle cx="70" cy="36" r="2.8" fill="#00f0ff" />
                     <circle cx="125" cy="16" r="2" fill="#22d3ee" />
-                    <circle cx="1060" cy="14" r="2.2" fill="#00e5ff" />
+                    <circle cx="1060" cy="14" r="2.2" fill="#00f0ff" />
                     <circle cx="1010" cy="36" r="2.8" fill="#00f0ff" />
                     <circle cx="955" cy="16" r="2" fill="#22d3ee" />
                   </g>
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3.5">
                     <span className="flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <Globe className="w-3.5 h-3.5 text-[#00f0ff]" />
                       <span>https://ir-infotech-three.vercel.app/</span>
                     </span>
+                    <span className="text-[#06b6d4] font-bold select-none">|</span>
                     <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <Mail className="w-3.5 h-3.5 text-[#00f0ff]" />
                       <span>info.irinfotech@gmail.com</span>
                     </span>
+                    <span className="text-[#06b6d4] font-bold select-none">|</span>
                     <span className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <Phone className="w-3.5 h-3.5 text-[#00f0ff]" />
                       <span>+91 84889 84951</span>
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 text-slate-300">
+                  <div className="flex items-center gap-3.5 text-slate-100">
                     <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-[#00d4e6]" />
+                      <MapPin className="w-3 h-3 text-[#00f0ff]" />
                       <span>Anand, Gujarat, India</span>
                     </span>
-                    <span className="font-mono text-slate-200">
-                      Udyam Reg.: <strong className="text-[#00e5ff]">UDYAM-GJ-03-0089721</strong>
+                    <span className="text-[#06b6d4] font-bold select-none">|</span>
+                    <span className="font-mono text-white">
+                      Udyam Reg.: <strong className="text-[#00f0ff]">UDYAM-GJ-03-0089721</strong>
                     </span>
                   </div>
                 </div>
