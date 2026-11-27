@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, ShieldCheck, AlertTriangle, RefreshCw, FileText, CheckCircle, Ban, Eye, QrCode } from 'lucide-react';
+import { X, Download, ShieldCheck, AlertTriangle, RefreshCw, FileText, CheckCircle, Ban, QrCode, Globe, Mail, Phone, MapPin } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import OfficialSeal from '../components/OfficialSeal';
 import { issueCertificate, generateNextCertificateId, revokeCertificate, reissueCertificate, getCompanySettings } from '../services/db';
@@ -298,11 +298,11 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
           {/* THE OFFICIAL LANDSCAPE A4 CERTIFICATE (1080px x 760px) */}
           <div
             ref={certRef}
-            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#030712] box-border overflow-hidden"
+            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#030914] box-border overflow-hidden"
             style={{ width: '1080px', height: '760px', padding: 0 }}
           >
-            {/* INNER CYBER SECURITY HAIRLINE BORDER */}
-            <div className="absolute inset-0 border border-[#00f0ff]/40 pointer-events-none z-20" />
+            {/* INNER CRISP AQUA HAIRLINE BORDER (ZERO GLOW) */}
+            <div className="absolute inset-0 border border-[#00d4e6]/50 pointer-events-none z-20" />
 
             {/* SUBTLE BACKGROUND WATERMARK EMBLEM (3D CYBER EYE AT 3.5% OPACITY) */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.035] select-none z-0">
@@ -318,61 +318,53 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. ENHANCED FULL-BLEED CYBER HEADER BANNER */}
-            <div className="relative z-10 bg-gradient-to-r from-[#020611] via-[#061d2b] to-[#020611] px-10 py-4 flex items-center justify-between border-b-[2.5px] border-[#00f0ff] shadow-[0_4px_18px_rgba(0,240,255,0.2)] overflow-hidden shrink-0">
-              {/* Subtle Cyber Wave Glow Accents */}
-              <div className="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none" />
-              <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" />
+            {/* 1. CLEAN CYBER-EXECUTIVE HEADER BANNER (DARK + AQUA + LIGHT, ZERO GLOW) */}
+            <div className="relative z-10 bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] px-10 py-4 flex items-center justify-between border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0">
+              {/* Crisp Geometric Aqua Wave Accents (No Glow/Blur) */}
+              <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1080 100" preserveAspectRatio="none">
+                <path d="M0,80 Q270,30 540,65 T1080,45" fill="none" stroke="#00d4e6" strokeWidth="1.2" />
+                <path d="M0,92 Q320,45 640,80 T1080,65" fill="none" stroke="#0891b2" strokeWidth="0.9" />
+              </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
               <div className="relative z-10 flex items-center gap-4">
-                <img src="/ir-logo.png" alt="IR InfoTech" className="w-14 h-14 object-contain drop-shadow-[0_0_10px_rgba(0,240,255,0.7)]" />
-                <div className="w-[1.5px] h-11 bg-gradient-to-b from-transparent via-[#00f0ff] to-transparent" />
+                <img src="/ir-logo.png" alt="IR InfoTech" className="w-14 h-14 object-contain" />
+                <div className="w-[1.5px] h-11 bg-[#00d4e6]/70" />
                 <div className="flex flex-col">
                   <div className="flex items-baseline font-tech">
-                    <span className="text-2xl italic font-black text-[#00f0ff] tracking-tight">IR</span>
-                    <span className="text-2xl font-black text-white tracking-tight ml-1.5">InfoTech</span>
+                    <span className="text-2xl italic font-black text-[#00e5ff] tracking-tight">IR</span>
+                    <span className="text-2xl italic font-black text-white tracking-tight ml-1.5">InfoTech</span>
                   </div>
-                  <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#00f0ff] to-transparent my-0.5 shadow-[0_0_6px_#00f0ff]" />
-                  <p className="text-[9px] font-sub uppercase font-bold text-slate-300 tracking-[0.24em]">
-                    IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
+                  <div className="w-full h-[1.5px] bg-[#00d4e6]/80 my-0.5" />
+                  <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.24em]">
+                    IDEAS <span className="text-[#00d4e6]">|</span> INNOVATION <span className="text-[#00d4e6]">|</span> IMPACT
                   </p>
                 </div>
               </div>
 
-              {/* Right: Security Credential Pill + Issue Date + Udyam Badge */}
-              <div className="relative z-10 flex items-center gap-4 text-right">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/90 text-[#00f0ff] font-mono text-[10.5px] font-bold border border-[#00f0ff]/40 shadow-[0_0_10px_rgba(0,240,255,0.15)]">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#00f0ff]" />
-                    <span>{certificateId}</span>
-                  </div>
-                  <p className="text-[10.5px] text-slate-300 font-medium">
-                    Date of Issue: <span className="text-white font-bold">{formatDate(issueDate)}</span>
-                  </p>
+              {/* Right: Security Credential Pill + Issue Date */}
+              <div className="relative z-10 flex flex-col items-end gap-1.5 text-right">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#04121d] text-[#00e5ff] font-mono text-[10.5px] font-bold border border-[#00d4e6]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#00d4e6]" />
+                  <span>{certificateId}</span>
                 </div>
-                <div className="h-10 w-[1px] bg-cyan-500/30" />
-                <div className="px-3 py-1.5 rounded-xl bg-white/95 shadow-sm border border-cyan-400/40">
-                  <img
-                    src="/udyam-badge-clean.png"
-                    alt="Udyam Registered Enterprise"
-                    className="h-9 object-contain"
-                  />
-                </div>
+                <p className="text-[10.5px] text-slate-300 font-medium">
+                  Date of Issue: <span className="text-white font-bold">{formatDate(issueDate)}</span>
+                </p>
               </div>
             </div>
 
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
             <div className="relative z-10 px-12 py-3 text-center my-auto space-y-3">
               
-              {/* Futuristic Title Banner */}
+              {/* Crisp Title Banner (Zero Glow) */}
               <div className="space-y-1">
-                <div className="inline-block px-9 py-1.5 rounded-full bg-gradient-to-r from-[#020611] via-[#072a36] to-[#020611] border border-[#00f0ff]/60 shadow-[0_2px_12px_rgba(0,240,255,0.18)]">
+                <div className="inline-block px-9 py-1.5 rounded-full bg-[#04121d] border-[1.5px] border-[#00d4e6]">
                   <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.24em] uppercase">
                     CERTIFICATE OF INTERNSHIP COMPLETION
                   </h2>
                 </div>
-                <p className="text-[9px] tracking-[0.3em] uppercase text-cyan-800 font-bold pt-0.5">
+                <p className="text-[9px] tracking-[0.3em] uppercase text-cyan-900 font-bold pt-0.5">
                   HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
                 </p>
               </div>
@@ -461,18 +453,36 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* ENHANCED FULL-BLEED CYBER FOOTER STRIP */}
-              <div className="bg-gradient-to-r from-[#020611] via-[#061d2b] to-[#020611] border-t-[2px] border-[#00f0ff] px-10 py-2.5 flex items-center justify-between text-[9px] text-slate-300 font-mono tracking-wider">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff]" />
-                  UDYAM REG: <strong className="text-white">UDYAM-GJ-03-0089721</strong>
-                </span>
-                <span className="text-[#00f0ff] font-semibold">
-                  VERIFY AT: ir-infotech-three.vercel.app/verify-certificate?id={certificateId}
-                </span>
-                <span className="text-slate-300">
-                  ANAND, GUJARAT, INDIA • +91 84889 84951
-                </span>
+              {/* MATCHING CLEAN CYBER-EXECUTIVE FOOTER (DARK + AQUA, ZERO GLOW) */}
+              <div className="relative bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] border-t-[3px] border-[#00d4e6] px-10 py-3 text-slate-200 overflow-hidden">
+                <svg className="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 1080 55" preserveAspectRatio="none">
+                  <path d="M0,45 Q320,10 640,38 T1080,20" fill="none" stroke="#00d4e6" strokeWidth="1" />
+                </svg>
+                <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
+                  <div className="flex items-center gap-4">
+                    <span className="flex items-center gap-1.5">
+                      <Globe className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <span>https://ir-infotech-three.vercel.app/</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Mail className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <span>info.irinfotech@gmail.com</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Phone className="w-3.5 h-3.5 text-[#00d4e6]" />
+                      <span>+91 84889 84951</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 text-slate-300">
+                    <span className="flex items-center gap-1.5">
+                      <MapPin className="w-3 h-3 text-[#00d4e6]" />
+                      <span>Anand, Gujarat, India</span>
+                    </span>
+                    <span className="font-mono text-slate-200">
+                      Udyam Reg.: <strong className="text-[#00e5ff]">UDYAM-GJ-03-0089721</strong>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, Edit3 } from 'lucide-react';
+import { X, Download, Edit3, Globe, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import OfficialSeal from '../components/OfficialSeal';
 import { createOfferLetter, generateNextOfferReference, getCompanySettings } from '../services/db';
 import jsPDF from 'jspdf';
@@ -218,14 +218,39 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. TOP HEADER BANNER (Full Bleed Edge-to-Edge) */}
-            <div className="w-full block overflow-hidden shrink-0 select-none">
-              <img
-                src="/cyber-header-perfect.png"
-                alt="IR InfoTech Official Header"
-                className="w-full block pointer-events-none"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+            {/* 1. CLEAN CYBER-EXECUTIVE HEADER (DARK + AQUA + LIGHT, ZERO GLOW) */}
+            <div className="relative w-full bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] px-10 pt-5 pb-7 border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0 select-none">
+              {/* Crisp Geometric Aqua Wave Accents (No Glow/Blur) */}
+              <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 794 140" preserveAspectRatio="none">
+                <path d="M0,110 Q180,55 397,95 T794,75" fill="none" stroke="#00d4e6" strokeWidth="1.2" />
+                <path d="M0,125 Q220,75 450,110 T794,95" fill="none" stroke="#0891b2" strokeWidth="0.9" />
+                <path d="M0,25 Q160,65 360,20 T794,40" fill="none" stroke="#0891b2" strokeWidth="0.8" />
+              </svg>
+
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Official Logo Lockup */}
+                <div className="flex items-center gap-4 mb-3.5">
+                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
+                  <div className="w-[1.5px] h-11 bg-[#00d4e6]/70" />
+                  <div className="flex flex-col">
+                    <div className="flex items-baseline font-tech tracking-normal">
+                      <span className="text-[26px] italic font-black text-[#00e5ff]">IR</span>
+                      <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
+                    </div>
+                    <div className="w-full h-[1.5px] bg-[#00d4e6]/80 my-0.5" />
+                    <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.26em]">
+                      IDEAS <span className="text-[#00d4e6]">|</span> INNOVATION <span className="text-[#00d4e6]">|</span> IMPACT
+                    </p>
+                  </div>
+                </div>
+
+                {/* Clean Chamfered Title Banner (Sharp Aqua Outline, Zero Glow) */}
+                <div className="px-10 py-1.5 bg-[#04121d] border-[1.5px] border-[#00d4e6] rounded-full">
+                  <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
+                    INTERNSHIP OFFER LETTER
+                  </h1>
+                </div>
+              </div>
             </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
@@ -328,14 +353,42 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. BOTTOM FOOTER BANNER (Full Bleed Edge-to-Edge) */}
-            <div className="w-full block overflow-hidden shrink-0 select-none">
-              <img
-                src="/cyber-footer-perfect.png"
-                alt="IR InfoTech Official Footer"
-                className="w-full block pointer-events-none"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+            {/* 4. CLEAN CYBER-EXECUTIVE FOOTER (DARK + AQUA, ZERO GLOW) */}
+            <div className="relative w-full bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] border-t-[3px] border-[#00d4e6] px-8 py-3.5 text-slate-200 shrink-0 select-none overflow-hidden">
+              <svg className="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 794 70" preserveAspectRatio="none">
+                <path d="M0,55 Q240,15 480,45 T794,25" fill="none" stroke="#00d4e6" strokeWidth="1" />
+              </svg>
+              <div className="relative z-10 space-y-1.5 text-[10px]">
+                {/* Row 1: Website, Email, Phone */}
+                <div className="flex items-center justify-between border-b border-cyan-500/20 pb-1.5">
+                  <span className="flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-[#00d4e6]" />
+                    <span>https://ir-infotech-three.vercel.app/</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#00d4e6]" />
+                    <span>info.irinfotech@gmail.com</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-[#00d4e6]" />
+                    <span>+91 84889 84951</span>
+                  </span>
+                </div>
+                {/* Row 2: Location & Udyam Credentials */}
+                <div className="flex items-center justify-between text-[9.5px] text-slate-300">
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3 h-3 text-[#00d4e6]" />
+                    <span>Anand, Gujarat, India</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3 h-3 text-[#00d4e6]" />
+                    <span>Udyam Registered Enterprise</span>
+                  </span>
+                  <span className="font-mono text-slate-200">
+                    Udyam Registration No.: <strong className="text-[#00e5ff]">UDYAM-GJ-03-0089721</strong>
+                  </span>
+                </div>
+              </div>
             </div>
 
           </div>
