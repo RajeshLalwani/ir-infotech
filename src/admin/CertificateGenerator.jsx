@@ -319,52 +319,53 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. RICH CYBER-AQUATIC HEADER BANNER (INTRICATE WAVES + TECH CORNER PLATES + CRISP BORDER) */}
-            <div className="relative z-10 bg-[#01050c] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0">
-              {/* Crisp Bottom Border Line (Zero Glow) */}
-              <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0891b2]" />
-
+            {/* 1. PURE BLACK HEADER WITH AQUATIC NEURAL NETWORK & IT CIRCUIT DESIGN */}
+            <div className="relative z-10 bg-[#000000] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0 border-b-[2px] border-[#0891b2]">
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 112" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="certAqua1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.44" />
-                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.18" />
-                    <stop offset="50%" stopColor="#021824" stopOpacity="0.02" />
-                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.44" />
-                  </linearGradient>
-                  <linearGradient id="certAqua2" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.38" />
-                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.06" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.38" />
-                  </linearGradient>
-                  <linearGradient id="certCrest" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#67e8f9" />
-                    <stop offset="50%" stopColor="#00f5ff" />
-                    <stop offset="100%" stopColor="#38bdf8" />
-                  </linearGradient>
-                  <filter id="waveGlow" x="-10%" y="-20%" width="120%" height="140%">
-                    <feGaussianBlur stdDeviation="2.4" result="blur" />
+                  <radialGradient id="certNeuronL" cx="15%" cy="50%" r="35%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.15" />
+                    <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+                  </radialGradient>
+                  <radialGradient id="certNeuronR" cx="85%" cy="50%" r="35%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.15" />
+                    <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+                  </radialGradient>
+                  <filter id="waveGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="1.8" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
                 </defs>
-                {/* Sweeping Corner Cyber-Tech Plates */}
-                <path d="M0,0 L210,0 L168,18 L0,18 Z" fill="#062836" fillOpacity="0.7" />
-                <path d="M1080,0 L870,0 L912,18 L1080,18 Z" fill="#062836" fillOpacity="0.7" />
-                <path d="M20,8 L175,8 L155,18" fill="none" stroke="#00e5ff" strokeWidth="1" strokeOpacity="0.55" />
-                <path d="M1060,8 L905,8 L925,18" fill="none" stroke="#00e5ff" strokeWidth="1" strokeOpacity="0.55" />
+                <rect x="0" y="0" width="1080" height="112" fill="url(#certNeuronL)" />
+                <rect x="0" y="0" width="1080" height="112" fill="url(#certNeuronR)" />
 
-                <path d="M0,62 C220,10 400,98 630,50 C820,10 960,76 1080,38 L1080,112 L0,112 Z" fill="url(#certAqua1)" />
-                <path d="M0,86 C260,38 460,104 720,66 C880,44 990,88 1080,62 L1080,112 L0,112 Z" fill="url(#certAqua2)" />
-                <path d="M0,60 C220,8 400,96 630,48 C820,8 960,74 1080,36" fill="none" stroke="url(#certCrest)" strokeWidth="2" strokeOpacity="0.9" filter="url(#waveGlow)" />
-                <path d="M0,84 C260,36 460,100 720,62 C880,40 990,84 1080,58" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeOpacity="0.7" />
-                <path d="M0,22 C210,54 430,8 670,36 C870,58 985,16 1080,34" fill="none" stroke="#67e8f9" strokeWidth="1" strokeOpacity="0.5" />
-                <circle cx="135" cy="40" r="3" fill="#00f5ff" filter="url(#waveGlow)" />
-                <circle cx="945" cy="52" r="3" fill="#00f5ff" filter="url(#waveGlow)" />
-                <circle cx="480" cy="76" r="2.2" fill="#67e8f9" />
+                {/* Center-Left & Right Neural Network Synaptic Mesh */}
+                <g stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1" fill="none">
+                  <line x1="420" y1="20" x2="485" y2="55" />
+                  <line x1="485" y1="55" x2="555" y2="26" />
+                  <line x1="485" y1="55" x2="520" y2="92" />
+                  <line x1="555" y1="26" x2="625" y2="64" />
+                  <line x1="520" y1="92" x2="625" y2="64" />
+                  <line x1="625" y1="64" x2="700" y2="30" />
+                  <line x1="625" y1="64" x2="680" y2="94" />
+                  <line x1="700" y1="30" x2="765" y2="58" />
+                  <polyline points="1080,45 1020,45 995,72 950,72" stroke="#00e5ff" strokeOpacity="0.4" />
+                  <line x1="1040" y1="18" x2="995" y2="72" />
+                </g>
+                <g filter="url(#waveGlow)">
+                  <circle cx="420" cy="20" r="2.2" fill="#06b6d4" />
+                  <circle cx="485" cy="55" r="3.2" fill="#00e5ff" />
+                  <circle cx="555" cy="26" r="2.5" fill="#22d3ee" />
+                  <circle cx="520" cy="92" r="2.2" fill="#06b6d4" />
+                  <circle cx="625" cy="64" r="3.5" fill="#00f0ff" />
+                  <circle cx="700" cy="30" r="2.5" fill="#22d3ee" />
+                  <circle cx="765" cy="58" r="2.2" fill="#06b6d4" />
+                  <circle cx="995" cy="72" r="3" fill="#00e5ff" />
+                  <circle cx="1040" cy="18" r="2.4" fill="#22d3ee" />
+                </g>
               </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
@@ -494,25 +495,25 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* RICH CYBER-AQUATIC FOOTER BANNER (CORNER PLATES + WAVE DESIGNS, CRISP BORDER LINE) */}
-              <div className="relative bg-[#01050c] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-[#0891b2]" />
-
+              {/* PURE BLACK FOOTER WITH AQUATIC NEURONS & WHITE TEXT */}
+              <div className="relative bg-[#000000] px-10 pt-3.5 pb-3 text-white overflow-hidden border-t-[2px] border-[#0891b2]">
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
-                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
-                      <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.4" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M0,0 L90,0 L64,12 L0,12 Z" fill="#062836" fillOpacity="0.8" />
-                  <path d="M1080,0 L990,0 L1016,12 L1080,12 Z" fill="#062836" fillOpacity="0.8" />
-                  <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,58 L0,58 Z" fill="url(#certFtrWave)" />
-                  <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" filter="url(#waveGlow)" />
-                  <path d="M0,48 C280,22 520,54 800,32 C940,18 1020,40 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
-                  <circle cx="92" cy="24" r="2.2" fill="#00f5ff" />
-                  <circle cx="988" cy="20" r="2.2" fill="#00f5ff" />
+                  <g stroke="#06b6d4" strokeOpacity="0.45" strokeWidth="1" fill="none">
+                    <line x1="20" y1="14" x2="70" y2="36" />
+                    <line x1="70" y1="36" x2="125" y2="16" />
+                    <line x1="70" y1="36" x2="105" y2="52" />
+                    <line x1="1060" y1="14" x2="1010" y2="36" />
+                    <line x1="1010" y1="36" x2="955" y2="16" />
+                    <line x1="1010" y1="36" x2="975" y2="52" />
+                  </g>
+                  <g filter="url(#waveGlow)">
+                    <circle cx="20" cy="14" r="2.2" fill="#00e5ff" />
+                    <circle cx="70" cy="36" r="2.8" fill="#00f0ff" />
+                    <circle cx="125" cy="16" r="2" fill="#22d3ee" />
+                    <circle cx="1060" cy="14" r="2.2" fill="#00e5ff" />
+                    <circle cx="1010" cy="36" r="2.8" fill="#00f0ff" />
+                    <circle cx="955" cy="16" r="2" fill="#22d3ee" />
+                  </g>
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-4">
