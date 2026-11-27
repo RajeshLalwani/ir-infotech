@@ -318,12 +318,30 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. CLEAN CYBER-EXECUTIVE HEADER BANNER (DARK + AQUA + LIGHT, ZERO GLOW) */}
-            <div className="relative z-10 bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] px-10 py-4 flex items-center justify-between border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0">
-              {/* Crisp Geometric Aqua Wave Accents (No Glow/Blur) */}
-              <svg className="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1080 100" preserveAspectRatio="none">
-                <path d="M0,80 Q270,30 540,65 T1080,45" fill="none" stroke="#00d4e6" strokeWidth="1.2" />
-                <path d="M0,92 Q320,45 640,80 T1080,65" fill="none" stroke="#0891b2" strokeWidth="0.9" />
+            {/* 1. LAYERED AQUATIC CYBER HEADER BANNER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
+            <div className="relative z-10 bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] px-10 py-4 flex items-center justify-between border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0">
+              {/* Rich Layered Aquatic Wave SVG */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 105" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="certWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.28" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.28" />
+                  </linearGradient>
+                  <linearGradient id="certWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.2" />
+                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.04" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.2" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,72 C220,25 400,98 630,58 C820,25 960,78 1080,48 L1080,105 L0,105 Z" fill="url(#certWaveGrad1)" />
+                <path d="M0,88 C260,48 460,102 720,70 C880,50 990,88 1080,68 L1080,105 L0,105 Z" fill="url(#certWaveGrad2)" />
+                <path d="M0,68 C220,22 400,94 630,54 C820,22 960,74 1080,44" fill="none" stroke="#00d4e6" strokeWidth="1.4" strokeOpacity="0.55" />
+                <path d="M0,84 C260,44 460,98 720,66 C880,46 990,84 1080,64" fill="none" stroke="#22d3ee" strokeWidth="1" strokeOpacity="0.4" />
+                <path d="M0,20 C200,52 420,10 660,36 C860,58 980,18 1080,34" fill="none" stroke="#06b6d4" strokeWidth="0.9" strokeOpacity="0.35" />
+                <circle cx="140" cy="44" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
+                <circle cx="940" cy="56" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
+                <circle cx="480" cy="76" r="2" fill="#22d3ee" fillOpacity="0.55" />
               </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
@@ -453,10 +471,19 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* MATCHING CLEAN CYBER-EXECUTIVE FOOTER (DARK + AQUA, ZERO GLOW) */}
-              <div className="relative bg-gradient-to-r from-[#030914] via-[#06202b] to-[#030914] border-t-[3px] border-[#00d4e6] px-10 py-3 text-slate-200 overflow-hidden">
-                <svg className="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 1080 55" preserveAspectRatio="none">
-                  <path d="M0,45 Q320,10 640,38 T1080,20" fill="none" stroke="#00d4e6" strokeWidth="1" />
+              {/* MATCHING LAYERED AQUATIC CYBER FOOTER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
+              <div className="relative bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] border-t-[3px] border-[#00d4e6] px-10 py-3 text-slate-200 overflow-hidden">
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 55" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.22" />
+                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
+                      <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.22" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,34 C240,8 480,48 740,20 C900,4 1000,28 1080,14 L1080,55 L0,55 Z" fill="url(#certFtrWave)" />
+                  <path d="M0,32 C240,6 480,46 740,18 C900,2 1000,26 1080,12" fill="none" stroke="#00d4e6" strokeWidth="1.2" strokeOpacity="0.45" />
+                  <path d="M0,46 C280,22 520,52 800,30 C940,18 1020,38 1080,28" fill="none" stroke="#22d3ee" strokeWidth="0.9" strokeOpacity="0.35" />
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-4">
