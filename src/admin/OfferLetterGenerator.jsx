@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, Edit3, Briefcase } from 'lucide-react';
+import { X, Download, Edit3 } from 'lucide-react';
+import OfficialSeal from '../components/OfficialSeal';
 import { createOfferLetter, generateNextOfferReference, getCompanySettings } from '../services/db';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
@@ -16,7 +17,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
   // Position Title (default: intern.domain or Software Development Intern)
   const [positionTitle, setPositionTitle] = useState('Software Development Intern');
 
-  // The 5 Universal Deliverables (Peak Professionalism & Structured Excellence)
+  // The 5 Universal Deliverables
   const [bullets, setBullets] = useState([
     'Participate actively in functional project tasks, operational workflows, and assigned deliverables.',
     'Collaborate with mentors and cross-functional teams to execute initiatives adhering to company standards.',
@@ -29,7 +30,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
     if (isOpen && intern) {
       generateNextOfferReference().then(setReferenceNo);
       getCompanySettings().then(setSettings);
-      
+
       if (intern.domain && intern.domain !== 'ALL') {
         const cleaned = intern.domain.replace(/\(.*?\)/g, '').trim();
         setPositionTitle(cleaned.toLowerCase().includes('intern') ? cleaned : `${cleaned} Intern`);
@@ -37,7 +38,6 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
         setPositionTitle('Software Development Intern');
       }
 
-      // Compute acceptance deadline (default: 1-2 days after issue date)
       if (intern.start_date) {
         try {
           const d = new Date(intern.start_date);
@@ -61,10 +61,6 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
   }, [isOpen, onClose]);
 
   if (!isOpen || !intern) return null;
-
-  const candidateFirstName = intern.full_name 
-    ? intern.full_name.trim().split(' ')[0] 
-    : 'Candidate';
 
   const formatDate = (dStr) => {
     if (!dStr) return '';
@@ -195,7 +191,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
             <div className="space-y-1.5">
-              <label className="text-slate-300 block font-semibold">Deliverable Bullets (Universal 5 Points)</label>
+              <label className="text-slate-300 block font-semibold">Deliverable Points (5 Responsibilities)</label>
               {bullets.map((b, idx) => (
                 <input
                   key={idx}
@@ -222,7 +218,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. TOP HEADER BANNER (Full Bleed Edge-to-Edge, Exact Reference Cyber Asset) */}
+            {/* 1. TOP HEADER BANNER (Full Bleed Edge-to-Edge) */}
             <div className="w-full block overflow-hidden shrink-0 select-none">
               <img
                 src="/cyber-header-perfect.png"
@@ -232,22 +228,22 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               />
             </div>
 
-            {/* 2. BODY CONTENT CONTAINER (Padding applies only to inner text content) */}
-            <div className="px-10 pt-2 pb-0 flex-1 flex flex-col justify-between">
+            {/* 2. BODY CONTENT CONTAINER */}
+            <div className="px-11 pt-3 pb-2 flex-1 flex flex-col justify-between">
               <div>
-                {/* META BAR WITH RICH CONTRAST UDYAM BADGE & VERTICAL DIVIDER */}
-                <div className="grid grid-cols-[1.2fr_auto_1fr] items-center gap-4 pb-2 mb-2">
-                  <div className="space-y-0.5">
+                {/* META BAR WITH UDYAM BADGE & VERTICAL DIVIDER */}
+                <div className="grid grid-cols-[1.3fr_auto_1fr] items-center gap-4 pb-3 mb-3 border-b border-slate-200">
+                  <div className="space-y-1">
                     <div className="text-cyan-950 font-bold text-xs">
                       Ref. No.: <span className="text-slate-900 font-mono">{referenceNo}</span>
                     </div>
-                    <p className="text-[10px] text-slate-500 font-semibold mt-1">To,</p>
+                    <p className="text-[10.5px] text-slate-500 font-semibold pt-1">To,</p>
                     <h3 className="text-sm font-black text-slate-950 font-tech uppercase tracking-wide">
                       {intern.full_name}
                     </h3>
                   </div>
 
-                  <div className="w-[1.5px] h-14 bg-slate-300 mx-auto" />
+                  <div className="w-[1.5px] h-14 bg-slate-200 mx-auto" />
 
                   <div className="flex flex-col items-end gap-1">
                     <div className="text-xs text-slate-800">
@@ -257,75 +253,73 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                     <img
                       src="/udyam-badge-clean.png"
                       alt="Udyam Registered Enterprise"
-                      className="h-12 object-contain mt-0.5 drop-shadow-xs"
+                      className="h-11 object-contain mt-0.5"
                     />
                   </div>
                 </div>
 
-                {/* CYAN GRADIENT SUBJECT BANNER */}
-                <div className="mb-3 px-5 py-2 rounded-full bg-gradient-to-r from-sky-400 via-cyan-400 to-cyan-500 text-slate-950 text-xs font-black flex items-center justify-between shadow-sm">
-                  <span>Subject: Offer of Internship at IR InfoTech</span>
-                  <span className="text-slate-950/70 tracking-widest font-black select-none">////</span>
-                </div>
-
-                {/* FORMAL LETTER BODY (PARAGRAPH-BASED PROSE, NO TABLES) */}
-                <div className="space-y-2.5 text-[11.5px] text-slate-700 leading-relaxed text-justify">
-                  <p className="font-bold text-slate-950 text-xs">
-                    Dear {candidateFirstName},
+                {/* FORMAL LETTER BODY (RICH PARAGRAPH PROSE, NO SUBJECT STRIP, NO TABLES/BOXES) */}
+                <div className="space-y-3 text-[12px] text-slate-700 leading-[1.62] text-justify">
+                  <p className="font-bold text-slate-950 text-[13px]">
+                    Dear {intern.full_name},
                   </p>
 
                   <p>
-                    We are pleased to extend this formal offer of appointment for the position of <strong>{positionTitle}</strong> at <strong>IR InfoTech</strong>. This opportunity is designed to immerse you in production-grade technological workflows, elevate your core technical faculties, and provide hands-on experience under the mentorship of our seasoned technology leaders.
+                    We are delighted to extend this formal offer of appointment for the position of{' '}
+                    <strong className="text-slate-950">{positionTitle}</strong> at{' '}
+                    <strong className="text-slate-950">IR InfoTech</strong>. This internship is thoughtfully structured to immerse you in production-grade technological workflows, sharpen your core engineering competencies, and provide meaningful hands-on industry exposure under the direct guidance of our experienced technical leadership and project mentors.
                   </p>
 
                   <p>
-                    Your internship tenure will commence on <strong>{formatDate(intern.start_date)}</strong> for an intensive period of <strong>{formatDuration(intern.duration_months)}</strong>, concluding on <strong>{formatDate(intern.end_date)}</strong>. During this engagement, you will collaborate on core corporate initiatives aimed at engineering scalable, enterprise-grade digital systems. {intern.is_paid || intern.stipend_type === 'Paid' ? `This is a paid internship with a monthly stipend of ${intern.stipend_amount || 'as agreed'}.` : 'This is an unpaid internship; no stipend will be provided.'}
+                    Your internship tenure will commence on{' '}
+                    <strong className="text-slate-950">{formatDate(intern.start_date)}</strong> for an intensive duration of{' '}
+                    <strong className="text-slate-950">{formatDuration(intern.duration_months)}</strong>, concluding on{' '}
+                    <strong className="text-slate-950">{formatDate(intern.end_date)}</strong>. Throughout this engagement, you will contribute to live corporate initiatives aimed at designing, engineering, and delivering scalable digital systems.{' '}
+                    {intern.is_paid || intern.stipend_type === 'Paid'
+                      ? `This is a paid internship with a monthly stipend of ${intern.stipend_amount || 'as agreed'}.`
+                      : 'This is an unpaid internship; no stipend will be provided.'}
                   </p>
 
-                  {/* 5 UNIVERSAL DELIVERABLES FEATURE BOX (LUCKY #5) */}
-                  <div className="my-2.5 border border-cyan-300 rounded-2xl overflow-hidden shadow-xs bg-[#e8fafc]/70">
-                    {/* Dark Terminal Header Tab */}
-                    <div className="bg-[#04282e] text-white px-4 py-1.5 flex items-center justify-between text-xs font-bold font-tech tracking-wider border-b border-cyan-700/40">
-                      <div className="flex items-center gap-2 text-cyan-300">
-                        <span className="bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 px-1 py-0.5 rounded font-mono text-[9px]">&lt;/&gt;</span>
-                        <span>During your internship, you will:</span>
-                      </div>
-                      <span className="text-cyan-400 tracking-widest select-none font-black text-xs">///</span>
-                    </div>
-
-                    {/* Connected Timeline Nodes with Continuous Vertical Rail */}
-                    <div className="p-3.5 relative">
-                      <div className="absolute left-[21px] top-4 bottom-5 w-[1.5px] bg-gradient-to-b from-cyan-400 via-teal-400 to-cyan-500 rounded-full" />
-
-                      <div className="space-y-2 text-[10.5px] text-slate-800 pl-4">
-                        {bullets.map((bullet, idx) => (
-                          <div key={idx} className="flex items-start gap-2.5 relative">
-                            <div className="w-2 h-2 rounded-full bg-cyan-400 border border-white mt-0.5 shrink-0 shadow-[0_0_4px_#06b6d4] z-10" />
-                            <p className="leading-snug">{bullet}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                  {/* 5 RESPONSIBILITIES (CLEAN OPEN LIST — NO BOX, NO TABLE) */}
+                  <div className="pt-1 pb-1">
+                    <p className="font-bold text-slate-950 text-[12px] mb-2 flex items-center gap-2">
+                      <span className="w-1.5 h-4 bg-cyan-500 rounded-full inline-block" />
+                      During your internship, you will be expected to:
+                    </p>
+                    <ul className="space-y-1.5 pl-4 text-[11.5px] text-slate-750 leading-relaxed">
+                      {bullets.map((bullet, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 mt-2 shrink-0" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
                   <p>
-                    We are confident that this opportunity will serve as an enriching milestone in your professional career, providing you with high-impact practical mastery. Please confirm your formal acceptance of this offer by replying to this communication by <strong>{formatDate(acceptanceDeadline)}</strong>.
+                    During the course of your tenure, you are expected to uphold high standards of professional discipline, punctuality, and ethical conduct, and to maintain strict confidentiality regarding all proprietary software, source code, client data, and internal documentation belonging to{' '}
+                    <strong className="text-slate-950">IR InfoTech</strong>. Upon successful completion of your internship and fulfillment of assigned project milestones, you will be awarded an official Internship Completion Certificate verifiable through our public credential ledger.
                   </p>
 
-                  <p className="font-semibold text-slate-900 text-[11px]">
-                    We look forward to welcoming you to the IR InfoTech team.
+                  <p>
+                    We are confident that this opportunity will serve as an enriching milestone in your professional journey, equipping you with practical mastery and real-world confidence. Please confirm your formal acceptance of this offer by replying to this communication by{' '}
+                    <strong className="text-slate-950">{formatDate(acceptanceDeadline)}</strong>.
+                  </p>
+
+                  <p className="font-semibold text-slate-900 pt-0.5">
+                    We look forward to welcoming you on board at IR InfoTech.
                   </p>
                 </div>
               </div>
 
-              {/* 3. AUTHENTICATION & OFFICIAL CORPORATE SEAL BLOCK (BALANCED 2-COLUMN, NO CANDIDATE ACCEPTANCE) */}
+              {/* 3. AUTHENTICATION & OFFICIAL CORPORATE SEAL BLOCK (CUSTOM VECTOR SEAL + TRANSPARENT SIGNATURE) */}
               <div className="mt-4 pt-3 border-t border-slate-200 grid grid-cols-[1.3fr_auto_1.2fr] items-center gap-6">
                 
                 {/* Left: Authorized Signatory */}
                 <div className="flex items-stretch gap-3 pl-1">
-                  <div className="w-1 bg-cyan-400 rounded-full shrink-0" />
+                  <div className="w-1 bg-cyan-500 rounded-full shrink-0" />
                   <div className="space-y-0.5">
-                    <p className="text-[10.5px] font-semibold text-slate-600">Yours sincerely,</p>
+                    <p className="text-[11px] font-semibold text-slate-600">Yours sincerely,</p>
                     <div className="h-12 flex items-end">
                       <img
                         src="/ir-signature.png"
@@ -334,27 +328,23 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                       />
                     </div>
                     <h4 className="text-sm font-black text-slate-950 font-tech">Rajesh Lalwani</h4>
-                    <p className="text-[9.5px] font-semibold text-slate-700 tracking-wide">Founder & CEO</p>
-                    <p className="text-[10px] font-bold text-cyan-800">IR InfoTech</p>
+                    <p className="text-[10px] font-semibold text-slate-700 tracking-wide">Founder & CEO</p>
+                    <p className="text-[10.5px] font-bold text-cyan-800">IR InfoTech</p>
                   </div>
                 </div>
 
                 {/* Center: Thin Vertical Divider Line */}
-                <div className="w-[1px] h-20 bg-slate-200 mx-auto" />
+                <div className="w-[1px] h-22 bg-slate-200 mx-auto" />
 
-                {/* Right: Official Corporate Seal (Crisp, Transparent, Centered) */}
+                {/* Right: Custom Aesthetic Vector Official Seal (IR INFOTECH Ring + Triangle Cyber Eye) */}
                 <div className="flex justify-center items-center pr-4">
-                  <img
-                    src="/ir-official-stamp-clean.png"
-                    alt="IR InfoTech Official Stamp"
-                    className="w-28 h-28 object-contain pointer-events-none drop-shadow-sm"
-                  />
+                  <OfficialSeal className="w-28 h-28" />
                 </div>
 
               </div>
             </div>
 
-            {/* 4. BOTTOM FOOTER BANNER (Full Bleed Edge-to-Edge, Exact Reference Cyber Asset) */}
+            {/* 4. BOTTOM FOOTER BANNER (Full Bleed Edge-to-Edge) */}
             <div className="w-full block overflow-hidden shrink-0 select-none">
               <img
                 src="/cyber-footer-perfect.png"
