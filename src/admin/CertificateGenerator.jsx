@@ -298,14 +298,15 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
           {/* THE OFFICIAL LANDSCAPE A4 CERTIFICATE (1080px x 760px) */}
           <div
             ref={certRef}
-            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#030914] box-border overflow-hidden"
+            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#020a18] box-border overflow-hidden"
             style={{ width: '1080px', height: '760px', padding: 0 }}
           >
-            {/* INNER CRISP AQUA HAIRLINE BORDER (ZERO GLOW) */}
-            <div className="absolute inset-0 border border-[#00d4e6]/50 pointer-events-none z-20" />
+            {/* INNER CRISP AQUA DOUBLE SECURITY BORDER (ZERO BLUR) */}
+            <div className="absolute inset-0 border-2 border-[#00e5ff] pointer-events-none z-20" />
+            <div className="absolute inset-1.5 border border-[#0891b2]/40 pointer-events-none z-20" />
 
-            {/* SUBTLE BACKGROUND WATERMARK EMBLEM (3D CYBER EYE AT 3.5% OPACITY) */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.035] select-none z-0">
+            {/* SUBTLE BACKGROUND WATERMARK EMBLEM (3D CYBER EYE AT 4% OPACITY) */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04] select-none z-0">
               <img src="/ir-logo.png" alt="Security Watermark" className="w-[400px] h-[400px] object-contain filter grayscale" />
             </div>
 
@@ -318,55 +319,55 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. LAYERED AQUATIC CYBER HEADER BANNER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
-            <div className="relative z-10 bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] px-10 py-4 flex items-center justify-between border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0">
-              {/* Rich Layered Aquatic Wave SVG */}
+            {/* 1. VIBRANT AQUATIC CYBER HEADER BANNER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
+            <div className="relative z-10 bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] px-10 py-4 flex items-center justify-between border-b-[4px] border-[#00e5ff] overflow-hidden shrink-0">
+              {/* Vibrant Layered Aquatic Wave SVG */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 105" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="certWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.28" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.28" />
+                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.45" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.45" />
                   </linearGradient>
                   <linearGradient id="certWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.2" />
-                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.04" />
-                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.2" />
+                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
+                    <stop offset="50%" stopColor="#0284c7" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.35" />
                   </linearGradient>
                 </defs>
-                <path d="M0,72 C220,25 400,98 630,58 C820,25 960,78 1080,48 L1080,105 L0,105 Z" fill="url(#certWaveGrad1)" />
-                <path d="M0,88 C260,48 460,102 720,70 C880,50 990,88 1080,68 L1080,105 L0,105 Z" fill="url(#certWaveGrad2)" />
-                <path d="M0,68 C220,22 400,94 630,54 C820,22 960,74 1080,44" fill="none" stroke="#00d4e6" strokeWidth="1.4" strokeOpacity="0.55" />
-                <path d="M0,84 C260,44 460,98 720,66 C880,46 990,84 1080,64" fill="none" stroke="#22d3ee" strokeWidth="1" strokeOpacity="0.4" />
-                <path d="M0,20 C200,52 420,10 660,36 C860,58 980,18 1080,34" fill="none" stroke="#06b6d4" strokeWidth="0.9" strokeOpacity="0.35" />
-                <circle cx="140" cy="44" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
-                <circle cx="940" cy="56" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
-                <circle cx="480" cy="76" r="2" fill="#22d3ee" fillOpacity="0.55" />
+                <path d="M0,70 C220,20 400,98 630,55 C820,20 960,78 1080,44 L1080,105 L0,105 Z" fill="url(#certWaveGrad1)" />
+                <path d="M0,88 C260,44 460,102 720,68 C880,46 990,88 1080,64 L1080,105 L0,105 Z" fill="url(#certWaveGrad2)" />
+                <path d="M0,66 C220,16 400,94 630,51 C820,16 960,74 1080,40" fill="none" stroke="#00f0ff" strokeWidth="1.8" strokeOpacity="0.85" />
+                <path d="M0,84 C260,40 460,98 720,64 C880,42 990,84 1080,60" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.65" />
+                <path d="M0,20 C200,52 420,10 660,36 C860,58 980,18 1080,34" fill="none" stroke="#22d3ee" strokeWidth="1.1" strokeOpacity="0.55" />
+                <circle cx="140" cy="44" r="3" fill="#00f0ff" />
+                <circle cx="940" cy="56" r="3" fill="#00f0ff" />
+                <circle cx="480" cy="76" r="2.2" fill="#67e8f9" />
               </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
               <div className="relative z-10 flex items-center gap-4">
                 <img src="/ir-logo.png" alt="IR InfoTech" className="w-14 h-14 object-contain" />
-                <div className="w-[1.5px] h-11 bg-[#00d4e6]/70" />
+                <div className="w-[2px] h-11 bg-[#00f0ff]" />
                 <div className="flex flex-col">
                   <div className="flex items-baseline font-tech">
-                    <span className="text-2xl italic font-black text-[#00e5ff] tracking-tight">IR</span>
+                    <span className="text-2xl italic font-black text-[#00f0ff] tracking-tight">IR</span>
                     <span className="text-2xl italic font-black text-white tracking-tight ml-1.5">InfoTech</span>
                   </div>
-                  <div className="w-full h-[1.5px] bg-[#00d4e6]/80 my-0.5" />
-                  <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.24em]">
-                    IDEAS <span className="text-[#00d4e6]">|</span> INNOVATION <span className="text-[#00d4e6]">|</span> IMPACT
+                  <div className="w-full h-[2px] bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#00f0ff] my-0.5" />
+                  <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.24em]">
+                    IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
                   </p>
                 </div>
               </div>
 
               {/* Right: Security Credential Pill + Issue Date */}
               <div className="relative z-10 flex flex-col items-end gap-1.5 text-right">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#04121d] text-[#00e5ff] font-mono text-[10.5px] font-bold border border-[#00d4e6]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#00d4e6]" />
+                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#031926] text-[#00f0ff] font-mono text-[11px] font-bold border-[1.5px] border-[#00f0ff]">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#00f0ff]" />
                   <span>{certificateId}</span>
                 </div>
-                <p className="text-[10.5px] text-slate-300 font-medium">
+                <p className="text-[10.5px] text-cyan-100 font-medium">
                   Date of Issue: <span className="text-white font-bold">{formatDate(issueDate)}</span>
                 </p>
               </div>
@@ -375,26 +376,26 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
             <div className="relative z-10 px-12 py-3 text-center my-auto space-y-3">
               
-              {/* Crisp Title Banner (Zero Glow) */}
-              <div className="space-y-1">
-                <div className="inline-block px-9 py-1.5 rounded-full bg-[#04121d] border-[1.5px] border-[#00d4e6]">
+              {/* Vibrant Aquatic Title Banner (Zero Blur) */}
+              <div className="space-y-1.5">
+                <div className="inline-block px-10 py-2 rounded-full bg-gradient-to-r from-[#021220] via-[#074257] to-[#021220] border-2 border-[#00e5ff] shadow-md">
                   <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.24em] uppercase">
                     CERTIFICATE OF INTERNSHIP COMPLETION
                   </h2>
                 </div>
-                <p className="text-[9px] tracking-[0.3em] uppercase text-cyan-900 font-bold pt-0.5">
+                <p className="text-[9.5px] tracking-[0.3em] uppercase text-cyan-800 font-extrabold pt-0.5">
                   HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
                 </p>
               </div>
 
               {/* Salutation Intro */}
-              <p className="text-xs uppercase tracking-[0.2em] font-bold text-slate-600 pt-1">
+              <p className="text-xs uppercase tracking-[0.22em] font-bold text-slate-600 pt-1">
                 This is to proudly certify that
               </p>
 
               {/* Candidate Full Name Display */}
               <div className="py-0.5">
-                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 font-serif tracking-wider border-b-2 border-cyan-500/40 pb-1.5 inline-block px-12">
+                <h3 className="text-3xl sm:text-4xl font-black text-slate-950 font-serif tracking-wider border-b-[3px] border-[#00d4e6] pb-1.5 inline-block px-12">
                   {existingCert?.intern_name || correctedName || intern.full_name}
                 </h3>
               </div>
@@ -471,19 +472,19 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* MATCHING LAYERED AQUATIC CYBER FOOTER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
-              <div className="relative bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] border-t-[3px] border-[#00d4e6] px-10 py-3 text-slate-200 overflow-hidden">
+              {/* VIBRANT AQUATIC CYBER FOOTER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
+              <div className="relative bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] border-t-[4px] border-[#00e5ff] px-10 py-3 text-slate-100 overflow-hidden">
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 55" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.22" />
-                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
-                      <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.22" />
+                      <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
+                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
+                      <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.4" />
                     </linearGradient>
                   </defs>
-                  <path d="M0,34 C240,8 480,48 740,20 C900,4 1000,28 1080,14 L1080,55 L0,55 Z" fill="url(#certFtrWave)" />
-                  <path d="M0,32 C240,6 480,46 740,18 C900,2 1000,26 1080,12" fill="none" stroke="#00d4e6" strokeWidth="1.2" strokeOpacity="0.45" />
-                  <path d="M0,46 C280,22 520,52 800,30 C940,18 1020,38 1080,28" fill="none" stroke="#22d3ee" strokeWidth="0.9" strokeOpacity="0.35" />
+                  <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,55 L0,55 Z" fill="url(#certFtrWave)" />
+                  <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f0ff" strokeWidth="1.5" strokeOpacity="0.75" />
+                  <path d="M0,46 C280,22 520,52 800,30 C940,18 1020,38 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.55" />
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-4">

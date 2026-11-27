@@ -218,55 +218,57 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. LAYERED AQUATIC CYBER HEADER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
-            <div className="relative w-full bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] px-10 pt-5 pb-7 border-b-[3px] border-[#00d4e6] overflow-hidden shrink-0 select-none">
-              {/* Rich Layered Aquatic Wave SVG */}
+            {/* 1. VIBRANT AQUATIC CYBER HEADER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
+            <div className="relative w-full bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] px-10 pt-5 pb-7 border-b-[4px] border-[#00e5ff] overflow-hidden shrink-0 select-none">
+              {/* Vibrant Layered Aquatic Wave SVG */}
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 145" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="offerWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.28" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.28" />
+                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.45" />
+                    <stop offset="35%" stopColor="#06b6d4" stopOpacity="0.18" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
+                    <stop offset="65%" stopColor="#06b6d4" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.45" />
                   </linearGradient>
                   <linearGradient id="offerWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.22" />
-                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.05" />
-                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.22" />
+                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.38" />
+                    <stop offset="50%" stopColor="#0284c7" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.38" />
                   </linearGradient>
                 </defs>
                 {/* Filled Flowing Aquatic Ribbons */}
-                <path d="M0,95 C160,35 280,125 460,85 C600,55 700,105 794,70 L794,145 L0,145 Z" fill="url(#offerWaveGrad1)" />
-                <path d="M0,115 C190,65 340,140 530,98 C650,72 730,118 794,95 L794,145 L0,145 Z" fill="url(#offerWaveGrad2)" />
-                {/* Crisp Aquatic Wave Lines */}
-                <path d="M0,88 C155,28 285,118 465,78 C605,48 705,98 794,64" fill="none" stroke="#00d4e6" strokeWidth="1.4" strokeOpacity="0.55" />
-                <path d="M0,108 C185,55 345,130 535,90 C655,64 735,110 794,86" fill="none" stroke="#22d3ee" strokeWidth="1" strokeOpacity="0.4" />
-                <path d="M0,28 C140,68 290,12 450,42 C600,70 700,22 794,45" fill="none" stroke="#06b6d4" strokeWidth="0.9" strokeOpacity="0.35" />
-                {/* Circuit-Aqua Accent Nodes matching Logo */}
-                <circle cx="95" cy="58" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
-                <circle cx="695" cy="76" r="2.5" fill="#00e5ff" fillOpacity="0.7" />
-                <circle cx="155" cy="86" r="2" fill="#22d3ee" fillOpacity="0.55" />
-                <circle cx="635" cy="54" r="2" fill="#22d3ee" fillOpacity="0.55" />
+                <path d="M0,88 C150,22 280,122 460,78 C605,42 700,102 794,60 L794,145 L0,145 Z" fill="url(#offerWaveGrad1)" />
+                <path d="M0,112 C185,58 345,135 535,92 C655,64 730,115 794,88 L794,145 L0,145 Z" fill="url(#offerWaveGrad2)" />
+                {/* Crisp High-Contrast Aquatic Wave Lines */}
+                <path d="M0,84 C150,18 280,118 460,74 C605,38 700,98 794,56" fill="none" stroke="#00f0ff" strokeWidth="1.8" strokeOpacity="0.85" />
+                <path d="M0,104 C185,50 345,128 535,84 C655,56 730,108 794,80" fill="none" stroke="#38bdf8" strokeWidth="1.3" strokeOpacity="0.7" />
+                <path d="M0,26 C145,68 295,10 455,40 C605,68 705,18 794,42" fill="none" stroke="#22d3ee" strokeWidth="1.2" strokeOpacity="0.6" />
+                {/* Crisp Circuit-Aqua Accent Nodes */}
+                <circle cx="88" cy="54" r="3" fill="#00f0ff" />
+                <circle cx="702" cy="70" r="3" fill="#00f0ff" />
+                <circle cx="155" cy="82" r="2.2" fill="#67e8f9" />
+                <circle cx="635" cy="50" r="2.2" fill="#67e8f9" />
               </svg>
 
               <div className="relative z-10 flex flex-col items-center">
                 {/* Official Logo Lockup */}
                 <div className="flex items-center gap-4 mb-3.5">
                   <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
-                  <div className="w-[1.5px] h-11 bg-[#00d4e6]/80" />
+                  <div className="w-[2px] h-11 bg-[#00f0ff]" />
                   <div className="flex flex-col">
                     <div className="flex items-baseline font-tech tracking-normal">
-                      <span className="text-[26px] italic font-black text-[#00e5ff]">IR</span>
+                      <span className="text-[26px] italic font-black text-[#00f0ff]">IR</span>
                       <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
                     </div>
-                    <div className="w-full h-[1.5px] bg-[#00d4e6]/85 my-0.5" />
-                    <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.26em]">
-                      IDEAS <span className="text-[#00d4e6]">|</span> INNOVATION <span className="text-[#00d4e6]">|</span> IMPACT
+                    <div className="w-full h-[2px] bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#00f0ff] my-0.5" />
+                    <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.26em]">
+                      IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
                     </p>
                   </div>
                 </div>
 
-                {/* Clean Aquatic-Tech Title Banner */}
-                <div className="px-10 py-1.5 bg-[#03131f]/95 border-[1.5px] border-[#00d4e6] rounded-full shadow-sm">
+                {/* Crisp High-Contrast Aquatic Title Banner */}
+                <div className="px-10 py-1.5 bg-gradient-to-r from-[#031926] via-[#083b4f] to-[#031926] border-2 border-[#00f0ff] rounded-full shadow-md">
                   <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
                     INTERNSHIP OFFER LETTER
                   </h1>
@@ -275,16 +277,17 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
-            <div className="px-11 pt-3 pb-2 flex-1 flex flex-col justify-between">
+            <div className="px-11 pt-4 pb-2 flex-1 flex flex-col justify-between">
               <div>
-                {/* CLEAN METADATA ROW (REF NO. LEFT, DATE RIGHT — NO REDUNDANT TO/UDYAM) */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
-                  <div className="text-cyan-950 font-bold text-xs">
-                    Ref. No.: <span className="text-slate-900 font-mono">{referenceNo}</span>
+                {/* VIBRANT AQUA-ACCENTED METADATA ROW */}
+                <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-cyan-500/30">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-50 border border-cyan-300 text-xs">
+                    <span className="text-cyan-900 font-bold">Ref. No.:</span>
+                    <span className="text-slate-950 font-mono font-bold">{referenceNo}</span>
                   </div>
-                  <div className="text-xs text-slate-800">
-                    <span className="text-slate-500 font-semibold">Date: </span>
-                    <span className="font-bold text-slate-900">{formatDate(issueDate)}</span>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-50 border border-cyan-300 text-xs">
+                    <span className="text-cyan-900 font-bold">Date:</span>
+                    <span className="text-slate-950 font-bold">{formatDate(issueDate)}</span>
                   </div>
                 </div>
 
@@ -310,16 +313,16 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                       : 'This is an unpaid internship; no stipend will be provided.'}
                   </p>
 
-                  {/* 5 RESPONSIBILITIES (CLEAN OPEN LIST — NO BOX, NO TABLE) */}
+                  {/* 5 RESPONSIBILITIES (CLEAN OPEN LIST WITH VIBRANT AQUA ACCENTS — NO BOX, NO TABLE) */}
                   <div className="pt-1 pb-1">
-                    <p className="font-bold text-slate-950 text-[12px] mb-2 flex items-center gap-2">
-                      <span className="w-1.5 h-4 bg-cyan-500 rounded-full inline-block" />
+                    <p className="font-bold text-cyan-950 text-[12.5px] mb-2 flex items-center gap-2">
+                      <span className="w-2 h-4 bg-gradient-to-b from-[#00d4e6] to-[#0284c7] rounded-full inline-block" />
                       During your internship, you will be expected to:
                     </p>
                     <ul className="space-y-1.5 pl-4 text-[11.5px] text-slate-750 leading-relaxed">
                       {bullets.map((bullet, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 mt-2 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-gradient-to-br from-[#00d4e6] to-[#0891b2] mt-1.5 shrink-0" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -374,19 +377,19 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. LAYERED AQUATIC CYBER FOOTER (DARK + DEEP TEAL + ELECTRIC AQUA WAVES, ZERO BLUR) */}
-            <div className="relative w-full bg-gradient-to-r from-[#020813] via-[#062836] to-[#020813] border-t-[3px] border-[#00d4e6] px-8 py-3.5 text-slate-200 shrink-0 select-none overflow-hidden">
+            {/* 4. VIBRANT AQUATIC CYBER FOOTER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
+            <div className="relative w-full bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] border-t-[4px] border-[#00e5ff] px-8 py-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
               <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 75" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="offerFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00d4e6" stopOpacity="0.22" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
-                    <stop offset="100%" stopColor="#00d4e6" stopOpacity="0.22" />
+                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.4" />
                   </linearGradient>
                 </defs>
-                <path d="M0,45 C180,12 360,65 560,28 C670,8 740,35 794,20 L794,75 L0,75 Z" fill="url(#offerFtrWave)" />
-                <path d="M0,42 C180,10 360,62 560,25 C670,6 740,32 794,18" fill="none" stroke="#00d4e6" strokeWidth="1.2" strokeOpacity="0.45" />
-                <path d="M0,58 C210,28 400,72 610,40 C700,26 755,48 794,38" fill="none" stroke="#22d3ee" strokeWidth="0.9" strokeOpacity="0.35" />
+                <path d="M0,45 C180,10 360,65 560,25 C670,6 740,35 794,18 L794,75 L0,75 Z" fill="url(#offerFtrWave)" />
+                <path d="M0,42 C180,8 360,62 560,22 C670,4 740,32 794,16" fill="none" stroke="#00f0ff" strokeWidth="1.5" strokeOpacity="0.75" />
+                <path d="M0,58 C210,28 400,72 610,40 C700,26 755,48 794,38" fill="none" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.55" />
               </svg>
               <div className="relative z-10 space-y-1.5 text-[10px]">
                 {/* Row 1: Website, Email, Phone */}
