@@ -298,7 +298,7 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
           {/* THE OFFICIAL LANDSCAPE A4 CERTIFICATE (1080px x 760px) */}
           <div
             ref={certRef}
-            className="w-[1080px] h-[760px] bg-[#fbfdfd] text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#020a18] box-border overflow-hidden"
+            className="w-[1080px] h-[760px] bg-white text-slate-900 relative flex flex-col justify-between shadow-2xl selection:bg-cyan-200 select-none border-[10px] border-[#020a18] box-border overflow-hidden"
             style={{ width: '1080px', height: '760px', padding: 0 }}
           >
             {/* INNER CRISP AQUA DOUBLE SECURITY BORDER (ZERO GLOW) */}
@@ -319,88 +319,34 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. ENHANCED PURE BLACK HEADER WITH BLENDED AQUATIC WAVES + NEURAL NETWORK */}
-            <div className="relative z-10 bg-[#000000] px-10 py-4.5 flex items-center justify-between overflow-hidden shrink-0 border-b-[2px] border-[#00e5ff]">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 116" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="certWaveBlend1" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.3" />
-                    <stop offset="40%" stopColor="#0891b2" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.3" />
-                  </linearGradient>
-                </defs>
-                {/* Blended Aquatic Waves */}
-                <path d="M0,72 C240,14 440,100 680,52 C850,18 970,80 1080,44 L1080,116 L0,116 Z" fill="url(#certWaveBlend1)" />
-                <path d="M0,70 C240,12 440,98 680,50 C850,16 970,78 1080,42" fill="none" stroke="#00e5ff" strokeWidth="1.4" strokeOpacity="0.65" />
-
-                {/* Blended Neural Network Synaptic Mesh */}
-                <g stroke="#22d3ee" strokeOpacity="0.48" strokeWidth="1" fill="none">
-                  <line x1="430" y1="22" x2="495" y2="58" />
-                  <line x1="495" y1="58" x2="565" y2="26" />
-                  <line x1="495" y1="58" x2="530" y2="96" />
-                  <line x1="565" y1="26" x2="635" y2="66" />
-                  <line x1="530" y1="96" x2="635" y2="66" />
-                  <line x1="635" y1="66" x2="710" y2="30" />
-                  <line x1="635" y1="66" x2="690" y2="98" />
-                  <line x1="710" y1="30" x2="775" y2="60" />
-                  <polyline points="1080,46 1020,46 995,76 950,76" stroke="#00f0ff" strokeOpacity="0.45" />
-                  <line x1="1040" y1="18" x2="995" y2="76" />
-                </g>
-                <g>
-                  <circle cx="430" cy="22" r="2.4" fill="#06b6d4" />
-                  <circle cx="495" cy="58" r="3.5" fill="#00f0ff" />
-                  <circle cx="565" cy="26" r="2.6" fill="#22d3ee" />
-                  <circle cx="530" cy="96" r="2.4" fill="#06b6d4" />
-                  <circle cx="635" cy="66" r="3.8" fill="#00f0ff" />
-                  <circle cx="710" cy="30" r="2.6" fill="#22d3ee" />
-                  <circle cx="775" cy="60" r="2.4" fill="#06b6d4" />
-                  <circle cx="995" cy="76" r="3.2" fill="#00f0ff" />
-                  <circle cx="1040" cy="18" r="2.5" fill="#22d3ee" />
-                </g>
-              </svg>
-
-              {/* Left: Enlarged Official 3D Cyber Eye Emblem + Brand Lockup (Aquatic IR + White InfoTech) */}
-              <div className="relative z-10 flex items-center gap-5">
-                <img src="/ir-logo.png" alt="IR InfoTech" className="w-[68px] h-[68px] object-contain" />
-                <div className="w-[2px] h-13 bg-[#00f0ff]" />
-                <div className="flex flex-col">
-                  <div className="flex items-baseline font-tech">
-                    <span className="text-[32px] leading-none italic font-black text-[#00f0ff] tracking-tight">IR</span>
-                    <span className="text-[32px] leading-none italic font-black text-white tracking-tight ml-2">InfoTech</span>
-                  </div>
-                  <div className="w-full h-[2px] bg-[#00f0ff] my-1" />
-                  <p className="text-[10px] font-sub uppercase font-bold text-white tracking-[0.26em]">
-                    IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: Security Credential Pill + Issue Date */}
-              <div className="relative z-10 flex flex-col items-end gap-1.5 text-right">
-                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#000000] text-[#00f5ff] font-mono text-[11px] font-bold border-[1.5px] border-[#00f5ff]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#00f0ff]" />
-                  <span>{certificateId}</span>
-                </div>
-                <p className="text-[10.5px] text-cyan-100 font-medium">
-                  Date of Issue: <span className="text-white font-bold">{formatDate(issueDate)}</span>
-                </p>
-              </div>
+            {/* 1. UNIFIED OFFICIAL HEADER BANNER (SAME DESIGN AS OFFER LETTER, LOW-GLOW AQUATIC) */}
+            <div className="relative z-10 w-full block overflow-hidden shrink-0 select-none">
+              <img
+                src="/cert-header-perfect.png"
+                alt="IR InfoTech Official Certificate Header"
+                className="w-full block pointer-events-none"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
             </div>
 
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
-            <div className="relative z-10 px-12 py-3 text-center my-auto space-y-3">
-              
-              {/* Crisp Title Banner (Zero Border Glow) */}
-              <div className="space-y-1.5">
-                <div className="inline-block px-10 py-2 rounded-full bg-[#000000] border-[1.5px] border-[#0891b2]">
-                  <h2 className="text-lg sm:text-xl font-black text-white font-tech tracking-[0.24em] uppercase">
-                    CERTIFICATE OF INTERNSHIP COMPLETION
-                  </h2>
+            <div className="relative z-10 px-12 pt-1 pb-2 text-center flex-1 flex flex-col justify-center space-y-2.5">
+              {/* Clean Plain Credential Metadata Row (Zero Boxes, Zero Glow) */}
+              <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs text-slate-700">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-700" />
+                  <span className="font-semibold text-slate-600">Credential ID:</span>
+                  <span className="text-slate-950 font-mono font-bold">{certificateId}</span>
                 </div>
-                <p className="text-[9.5px] tracking-[0.3em] uppercase text-cyan-800 font-extrabold pt-0.5">
-                  HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
-                </p>
+                <div>
+                  <span className="font-semibold text-slate-600">Date of Issue: </span>
+                  <span className="text-slate-950 font-bold">{formatDate(issueDate)}</span>
+                </div>
               </div>
+
+              <p className="text-[9.5px] tracking-[0.3em] uppercase text-cyan-800 font-extrabold pt-0.5">
+                HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
+              </p>
 
               {/* Salutation Intro */}
               <p className="text-xs uppercase tracking-[0.22em] font-bold text-slate-600 pt-1">
