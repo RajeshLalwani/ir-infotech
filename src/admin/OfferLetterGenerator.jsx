@@ -231,30 +231,14 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             {/* 2. BODY CONTENT CONTAINER */}
             <div className="px-11 pt-3 pb-2 flex-1 flex flex-col justify-between">
               <div>
-                {/* META BAR WITH UDYAM BADGE & VERTICAL DIVIDER */}
-                <div className="grid grid-cols-[1.3fr_auto_1fr] items-center gap-4 pb-3 mb-3 border-b border-slate-200">
-                  <div className="space-y-1">
-                    <div className="text-cyan-950 font-bold text-xs">
-                      Ref. No.: <span className="text-slate-900 font-mono">{referenceNo}</span>
-                    </div>
-                    <p className="text-[10.5px] text-slate-500 font-semibold pt-1">To,</p>
-                    <h3 className="text-sm font-black text-slate-950 font-tech uppercase tracking-wide">
-                      {intern.full_name}
-                    </h3>
+                {/* CLEAN METADATA ROW (REF NO. LEFT, DATE RIGHT — NO REDUNDANT TO/UDYAM) */}
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+                  <div className="text-cyan-950 font-bold text-xs">
+                    Ref. No.: <span className="text-slate-900 font-mono">{referenceNo}</span>
                   </div>
-
-                  <div className="w-[1.5px] h-14 bg-slate-200 mx-auto" />
-
-                  <div className="flex flex-col items-end gap-1">
-                    <div className="text-xs text-slate-800">
-                      <span className="text-slate-500 font-semibold">Date: </span>
-                      <span className="font-bold text-slate-900">{formatDate(issueDate)}</span>
-                    </div>
-                    <img
-                      src="/udyam-badge-clean.png"
-                      alt="Udyam Registered Enterprise"
-                      className="h-11 object-contain mt-0.5"
-                    />
+                  <div className="text-xs text-slate-800">
+                    <span className="text-slate-500 font-semibold">Date: </span>
+                    <span className="font-bold text-slate-900">{formatDate(issueDate)}</span>
                   </div>
                 </div>
 
