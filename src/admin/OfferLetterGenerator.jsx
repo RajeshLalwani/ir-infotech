@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, Edit3 } from 'lucide-react';
+import { X, Download, Edit3, Globe, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
 import OfficialSeal from '../components/OfficialSeal';
 import { createOfferLetter, generateNextOfferReference, getCompanySettings } from '../services/db';
 import jsPDF from 'jspdf';
@@ -218,14 +218,62 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. TOP HEADER BANNER (Original Full-Bleed Cyber Header) */}
-            <div className="w-full block overflow-hidden shrink-0 select-none">
-              <img
-                src="/cyber-header-perfect.png"
-                alt="IR InfoTech Official Header"
-                className="w-full block pointer-events-none"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+            {/* 1. CRISP CYBER HEADER BANNER (GLOW ON WAVE DESIGNS ONLY — ZERO GLOW ON BORDERS OR TITLE BADGE) */}
+            <div className="relative w-full bg-[#02070f] px-10 pt-5 pb-6 border-b-[2.5px] border-[#0891b2] overflow-hidden shrink-0 select-none">
+              {/* Flowing Aquatic/Cyber Wave Designs on Sides (Subtle Design Glow Only) */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 148" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="hdrWaveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.28" />
+                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.08" />
+                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.28" />
+                  </linearGradient>
+                  <filter id="hdrDesignGlow" x="-10%" y="-20%" width="120%" height="140%">
+                    <feGaussianBlur stdDeviation="2.2" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path d="M0,92 C160,30 280,122 440,78 C590,36 690,104 794,55 L794,148 L0,148 Z" fill="url(#hdrWaveFill)" />
+                <path d="M0,88 C160,26 280,118 440,74 C590,32 690,100 794,51" fill="none" stroke="#00e5ff" strokeWidth="1.6" strokeOpacity="0.75" filter="url(#hdrDesignGlow)" />
+                <path d="M0,108 C190,55 340,132 520,90 C640,62 725,112 794,82" fill="none" stroke="#06b6d4" strokeWidth="1.1" strokeOpacity="0.55" />
+                <path d="M0,26 C150,64 295,12 455,38 C605,62 705,18 794,38" fill="none" stroke="#22d3ee" strokeWidth="1" strokeOpacity="0.45" />
+              </svg>
+
+              <div className="relative z-10 flex flex-col items-center">
+                {/* Official Logo Lockup */}
+                <div className="flex items-center gap-4 mb-3.5">
+                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
+                  <div className="w-[1.5px] h-11 bg-[#06b6d4]" />
+                  <div className="flex flex-col">
+                    <div className="flex items-baseline font-tech tracking-normal">
+                      <span className="text-[26px] italic font-black text-[#00e5ff]">IR</span>
+                      <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
+                    </div>
+                    <div className="w-full h-[1.5px] bg-[#06b6d4] my-0.5" />
+                    <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.26em]">
+                      IDEAS <span className="text-[#06b6d4]">|</span> INNOVATION <span className="text-[#06b6d4]">|</span> IMPACT
+                    </p>
+                  </div>
+                </div>
+
+                {/* Clean Chamfered Title Banner (Crisp Border, ZERO Glow Around Borders) */}
+                <div className="relative flex items-center justify-center w-full">
+                  <div className="h-[1px] flex-1 bg-[#0891b2]/60" />
+                  <div
+                    className="px-10 py-1.5 bg-[#03131e] border-[1.5px] border-[#06b6d4] mx-3"
+                    style={{ clipPath: 'polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%)' }}
+                  >
+                    <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
+                      INTERNSHIP OFFER LETTER
+                    </h1>
+                  </div>
+                  <div className="h-[1px] flex-1 bg-[#0891b2]/60" />
+                </div>
+              </div>
             </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
@@ -329,14 +377,56 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. BOTTOM FOOTER BANNER (Original Full-Bleed Cyber Footer) */}
-            <div className="w-full block overflow-hidden shrink-0 select-none">
-              <img
-                src="/cyber-footer-perfect.png"
-                alt="IR InfoTech Official Footer"
-                className="w-full block pointer-events-none"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+            {/* 4. CRISP CYBER FOOTER BANNER (CLEAN STRAIGHT TOP BORDER, ZERO LINE GLOW) */}
+            <div className="relative w-full bg-[#02070f] border-t-[2.5px] border-[#0891b2] px-8 py-3.5 text-slate-200 shrink-0 select-none overflow-hidden">
+              {/* Subtle Wave Design Only (Zero Glow on Borders or Divider Lines) */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 74" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="ftrWaveFill" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.22" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.04" />
+                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.22" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,46 C180,14 360,64 560,28 C670,10 740,36 794,20 L794,74 L0,74 Z" fill="url(#ftrWaveFill)" />
+                <path d="M0,44 C180,12 360,62 560,26 C670,8 740,34 794,18" fill="none" stroke="#00e5ff" strokeWidth="1.4" strokeOpacity="0.6" filter="url(#hdrDesignGlow)" />
+              </svg>
+
+              <div className="relative z-10 space-y-2 text-[10px]">
+                {/* Row 1: Website, Email, Phone (Clean Solid Dividers, Zero Glow) */}
+                <div className="flex items-center justify-between border-b border-slate-700/80 pb-2">
+                  <span className="flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-[#06b6d4]" />
+                    <span>https://ir-infotech-three.vercel.app/</span>
+                  </span>
+                  <span className="text-slate-600 select-none">|</span>
+                  <span className="flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#06b6d4]" />
+                    <span>info.irinfotech@gmail.com</span>
+                  </span>
+                  <span className="text-slate-600 select-none">|</span>
+                  <span className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-[#06b6d4]" />
+                    <span>+91 84889 84951</span>
+                  </span>
+                </div>
+                {/* Row 2: Location & Udyam Credentials (Clean Solid Dividers, Zero Glow) */}
+                <div className="flex items-center justify-between text-[9.5px] text-slate-300">
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3 h-3 text-[#06b6d4]" />
+                    <span>Anand, Gujarat, India</span>
+                  </span>
+                  <span className="text-slate-600 select-none">|</span>
+                  <span className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3 h-3 text-[#06b6d4]" />
+                    <span>Udyam Registered Enterprise</span>
+                  </span>
+                  <span className="text-slate-600 select-none">|</span>
+                  <span className="font-mono text-slate-200">
+                    Udyam Registration No.: <strong className="text-[#22d3ee]">UDYAM-GJ-03-0089721</strong>
+                  </span>
+                </div>
+              </div>
             </div>
 
           </div>
