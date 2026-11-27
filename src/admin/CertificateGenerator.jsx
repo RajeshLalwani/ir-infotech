@@ -12,7 +12,6 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
   const [certificateId, setCertificateId] = useState('');
   const [issueDate, setIssueDate] = useState(new Date().toISOString().split('T')[0]);
   const [settings, setSettings] = useState(null);
-  const [themeStyle, setThemeStyle] = useState('black_aquatic'); // 'black_aquatic' | 'cyber_glow' | 'oceanic_teal' | 'minimal_exec'
   
   // Revoke state
   const [isRevoking, setIsRevoking] = useState(false);
@@ -293,33 +292,6 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
           </div>
         )}
 
-        {/* HEADER & FOOTER THEME SELECTOR BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 px-3 my-2 rounded-2xl bg-white/[0.03] border border-white/10 shrink-0 text-xs">
-          <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
-            Header & Footer Theme:
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {[
-              { id: 'black_aquatic', label: 'Pure Black + Aquatic' },
-              { id: 'cyber_glow', label: 'Extra Glowy Cyber (Original)' },
-              { id: 'oceanic_teal', label: 'Deep Oceanic Teal' },
-              { id: 'minimal_exec', label: 'Minimal Executive' }
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                onClick={() => setThemeStyle(opt.id)}
-                className={`px-3 py-1 rounded-xl font-semibold transition-all cursor-pointer ${
-                  themeStyle === opt.id
-                    ? 'bg-cyan-400 text-black shadow-md shadow-cyan-500/20'
-                    : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* CERTIFICATE PREVIEW CANVAS (SCROLLABLE CONTAINER) */}
         <div className="flex-1 overflow-auto py-4 flex justify-center bg-slate-950/70 rounded-2xl p-2 sm:p-6 border border-white/5">
           
@@ -347,82 +319,51 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. DYNAMIC HEADER BANNER BY SELECTED THEME */}
-            <div
-              className={`relative z-10 px-10 py-4 flex items-center justify-between overflow-hidden shrink-0 ${
-                themeStyle === 'oceanic_teal'
-                  ? 'bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917]'
-                  : themeStyle === 'cyber_glow'
-                  ? 'bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] shadow-[0_6px_28px_rgba(0,240,255,0.45)]'
-                  : 'bg-[#000000]'
-              }`}
-            >
-              {/* Extra Glowy Ambient Halos (Only in cyber_glow mode) */}
-              {themeStyle === 'cyber_glow' && (
-                <>
-                  <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full bg-[#00f0ff]/25 blur-2xl pointer-events-none" />
-                  <div className="absolute left-1/2 -translate-x-1/2 -top-10 w-96 h-32 rounded-full bg-[#00f0ff]/20 blur-2xl pointer-events-none" />
-                  <div className="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#00f0ff]/25 blur-2xl pointer-events-none" />
-                </>
-              )}
+            {/* 1. ORIGINAL EXTRA-GLOWY CYBER HEADER BANNER */}
+            <div className="relative z-10 bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0 shadow-[0_6px_28px_rgba(0,240,255,0.45)]">
+              <div className="absolute -left-16 -top-16 w-72 h-72 rounded-full bg-[#00f0ff]/25 blur-2xl pointer-events-none" />
+              <div className="absolute left-1/2 -translate-x-1/2 -top-10 w-96 h-32 rounded-full bg-[#00f0ff]/20 blur-2xl pointer-events-none" />
+              <div className="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-[#00f0ff]/25 blur-2xl pointer-events-none" />
 
-              {/* Architectural Double-Aqua Bottom Trim */}
-              <div
-                className={`absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7] ${
-                  themeStyle === 'cyber_glow' ? 'shadow-[0_0_16px_#00f5ff]' : ''
-                }`}
-              />
+              <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7] shadow-[0_0_16px_#00f5ff]" />
               <div className="absolute bottom-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
 
-              {/* Rich Multi-Layer Aquatic Wave & Current SVG */}
-              {themeStyle !== 'minimal_exec' && (
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 110" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="certAqua1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
-                      <stop offset="35%" stopColor="#0891b2" stopOpacity="0.2" />
-                      <stop offset="50%" stopColor="#042f40" stopOpacity="0.06" />
-                      <stop offset="65%" stopColor="#0891b2" stopOpacity="0.2" />
-                      <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
-                    </linearGradient>
-                    <linearGradient id="certAqua2" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.48" />
-                      <stop offset="50%" stopColor="#0e7490" stopOpacity="0.08" />
-                      <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.48" />
-                    </linearGradient>
-                    <linearGradient id="certCrest" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#67e8f9" />
-                      <stop offset="50%" stopColor="#00f5ff" />
-                      <stop offset="100%" stopColor="#38bdf8" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M0,66 C220,14 400,98 630,52 C820,14 960,76 1080,40 L1080,110 L0,110 Z" fill="url(#certAqua1)" />
-                  <path d="M0,88 C260,40 460,104 720,66 C880,44 990,88 1080,62 L1080,110 L0,110 Z" fill="url(#certAqua2)" />
-                  <path d="M0,0 L280,0 C205,40 110,50 0,30 Z" fill="#00e5ff" fillOpacity="0.14" />
-                  <path d="M1080,0 L800,0 C875,40 970,50 1080,30 Z" fill="#00e5ff" fillOpacity="0.14" />
-                  <path d="M0,64 C220,12 400,96 630,50 C820,12 960,74 1080,38" fill="none" stroke="url(#certCrest)" strokeWidth="2.2" strokeOpacity="0.9" />
-                  <path d="M0,84 C260,36 460,100 720,62 C880,40 990,84 1080,58" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeOpacity="0.7" />
-                  <path d="M0,22 C210,54 430,8 670,36 C870,58 985,16 1080,34" fill="none" stroke="#67e8f9" strokeWidth="1.1" strokeOpacity="0.55" />
-                  <circle cx="135" cy="40" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
-                  <circle cx="945" cy="52" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
-                  <circle cx="480" cy="76" r="2.5" fill="#67e8f9" fillOpacity="0.8" />
-                </svg>
-              )}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 110" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="certAqua1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
+                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.2" />
+                    <stop offset="50%" stopColor="#042f40" stopOpacity="0.06" />
+                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
+                  </linearGradient>
+                  <linearGradient id="certAqua2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.48" />
+                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.48" />
+                  </linearGradient>
+                  <linearGradient id="certCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#67e8f9" />
+                    <stop offset="50%" stopColor="#00f5ff" />
+                    <stop offset="100%" stopColor="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,66 C220,14 400,98 630,52 C820,14 960,76 1080,40 L1080,110 L0,110 Z" fill="url(#certAqua1)" />
+                <path d="M0,88 C260,40 460,104 720,66 C880,44 990,88 1080,62 L1080,110 L0,110 Z" fill="url(#certAqua2)" />
+                <path d="M0,64 C220,12 400,96 630,50 C820,12 960,74 1080,38" fill="none" stroke="url(#certCrest)" strokeWidth="2.2" strokeOpacity="0.9" />
+                <path d="M0,84 C260,36 460,100 720,62 C880,40 990,84 1080,58" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeOpacity="0.7" />
+              </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
               <div className="relative z-10 flex items-center gap-4">
-                <img
-                  src="/ir-logo.png"
-                  alt="IR InfoTech"
-                  className={`w-14 h-14 object-contain ${themeStyle === 'cyber_glow' ? 'drop-shadow-[0_0_12px_#00f5ff]' : ''}`}
-                />
+                <img src="/ir-logo.png" alt="IR InfoTech" className="w-14 h-14 object-contain drop-shadow-[0_0_12px_#00f5ff]" />
                 <div className="w-[2px] h-11 bg-[#00f0ff]" />
                 <div className="flex flex-col">
                   <div className="flex items-baseline font-tech">
                     <span className="text-2xl italic font-black text-[#00f0ff] tracking-tight">IR</span>
                     <span className="text-2xl italic font-black text-white tracking-tight ml-1.5">InfoTech</span>
                   </div>
-                  <div className={`w-full h-[2px] bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#00f0ff] my-0.5 ${themeStyle === 'cyber_glow' ? 'shadow-[0_0_8px_#00f5ff]' : ''}`} />
+                  <div className="w-full h-[2px] bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#00f0ff] my-0.5 shadow-[0_0_8px_#00f5ff]" />
                   <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.24em]">
                     IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
                   </p>
@@ -540,40 +481,23 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* DYNAMIC FOOTER BANNER BY SELECTED THEME */}
-              <div
-                className={`relative px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden ${
-                  themeStyle === 'oceanic_teal'
-                    ? 'bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917]'
-                    : themeStyle === 'cyber_glow'
-                    ? 'bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] shadow-[0_-6px_24px_rgba(0,240,255,0.4)]'
-                    : 'bg-[#000000]'
-                }`}
-              >
-                {/* Architectural Double-Aqua Top Trim */}
-                <div
-                  className={`absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7] ${
-                    themeStyle === 'cyber_glow' ? 'shadow-[0_0_16px_#00f5ff]' : ''
-                  }`}
-                />
+              {/* ORIGINAL EXTRA-GLOWY CYBER FOOTER BANNER */}
+              <div className="relative bg-gradient-to-r from-[#01040a] via-[#041f2d] to-[#01040a] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden shadow-[0_-6px_24px_rgba(0,240,255,0.4)]">
+                <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7] shadow-[0_0_16px_#00f5ff]" />
                 <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
 
-                {themeStyle !== 'minimal_exec' && (
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
-                        <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
-                        <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,58 L0,58 Z" fill="url(#certFtrWave)" />
-                    <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" />
-                    <path d="M0,48 C280,22 520,54 800,32 C940,18 1020,40 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
-                    <circle cx="92" cy="24" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
-                    <circle cx="988" cy="20" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
-                  </svg>
-                )}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
+                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
+                      <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,58 L0,58 Z" fill="url(#certFtrWave)" />
+                  <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" />
+                  <path d="M0,48 C280,22 520,54 800,32 C940,18 1020,40 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
+                </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-4">
                     <span className="flex items-center gap-1.5">

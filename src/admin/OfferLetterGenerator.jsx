@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, Edit3, Globe, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
+import { X, Download, Edit3 } from 'lucide-react';
 import OfficialSeal from '../components/OfficialSeal';
 import { createOfferLetter, generateNextOfferReference, getCompanySettings } from '../services/db';
 import jsPDF from 'jspdf';
@@ -13,7 +13,6 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
   const [acceptanceDeadline, setAcceptanceDeadline] = useState('');
   const [settings, setSettings] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [themeStyle, setThemeStyle] = useState('black_aquatic'); // 'black_aquatic' | 'cyber_glow' | 'oceanic_teal' | 'minimal_exec'
 
   // Position Title (default: intern.domain or Software Development Intern)
   const [positionTitle, setPositionTitle] = useState('Software Development Intern');
@@ -210,33 +209,6 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
           </div>
         )}
 
-        {/* HEADER & FOOTER THEME SELECTOR BAR */}
-        <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 px-3 my-2 rounded-2xl bg-white/[0.03] border border-white/10 shrink-0 text-xs">
-          <span className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
-            Header & Footer Theme:
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {[
-              { id: 'black_aquatic', label: 'Pure Black + Aquatic' },
-              { id: 'cyber_glow', label: 'Extra Glowy Cyber (Original)' },
-              { id: 'oceanic_teal', label: 'Deep Oceanic Teal' },
-              { id: 'minimal_exec', label: 'Minimal Executive' }
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                onClick={() => setThemeStyle(opt.id)}
-                className={`px-3 py-1 rounded-xl font-semibold transition-all cursor-pointer ${
-                  themeStyle === opt.id
-                    ? 'bg-cyan-400 text-black shadow-md shadow-cyan-500/20'
-                    : 'bg-white/5 text-slate-300 hover:text-white border border-white/10'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* LIVE A4 CANVAS PREVIEW (SCROLLABLE CONTAINER) */}
         <div className="flex-1 overflow-auto py-4 flex justify-center bg-slate-950/70 rounded-2xl p-2 sm:p-6 border border-white/5">
           
@@ -246,88 +218,15 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. DYNAMIC HEADER BANNER BY SELECTED THEME */}
-            {themeStyle === 'cyber_glow' ? (
-              <div className="w-full block overflow-hidden shrink-0 select-none">
-                <img
-                  src="/cyber-header-perfect.png"
-                  alt="IR InfoTech Extra Glowy Cyber Header"
-                  className="w-full block pointer-events-none"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
-              </div>
-            ) : (
-              <div
-                className={`relative w-full px-10 pt-5 pb-7 overflow-hidden shrink-0 select-none ${
-                  themeStyle === 'oceanic_teal'
-                    ? 'bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917]'
-                    : 'bg-[#000000]'
-                }`}
-              >
-                {themeStyle !== 'minimal_exec' && (
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 155" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="aquaDepth1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.42" />
-                        <stop offset="35%" stopColor="#0891b2" stopOpacity="0.22" />
-                        <stop offset="50%" stopColor="#042f40" stopOpacity="0.08" />
-                        <stop offset="65%" stopColor="#0891b2" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.42" />
-                      </linearGradient>
-                      <linearGradient id="aquaDepth2" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.48" />
-                        <stop offset="45%" stopColor="#0e7490" stopOpacity="0.1" />
-                        <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.48" />
-                      </linearGradient>
-                      <linearGradient id="aquaCrest" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#67e8f9" />
-                        <stop offset="50%" stopColor="#00f5ff" />
-                        <stop offset="100%" stopColor="#38bdf8" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,70 C140,10 260,125 420,72 C570,22 680,108 794,45 L794,155 L0,155 Z" fill="url(#aquaDepth1)" />
-                    <path d="M0,105 C175,45 320,145 505,88 C635,48 725,118 794,78 L794,155 L0,155 Z" fill="url(#aquaDepth2)" />
-                    <path d="M0,0 L240,0 C175,48 95,62 0,38 Z" fill="#00e5ff" fillOpacity="0.14" />
-                    <path d="M794,0 L554,0 C619,48 699,62 794,38 Z" fill="#00e5ff" fillOpacity="0.14" />
-                    <path d="M0,68 C140,8 260,123 420,70 C570,20 680,106 794,43" fill="none" stroke="url(#aquaCrest)" strokeWidth="2.2" strokeOpacity="0.9" />
-                    <path d="M0,102 C175,42 320,142 505,85 C635,45 725,115 794,75" fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeOpacity="0.75" />
-                    <path d="M0,32 C155,75 285,12 455,44 C615,74 715,18 794,40" fill="none" stroke="#67e8f9" strokeWidth="1.1" strokeOpacity="0.55" />
-                    <circle cx="54" cy="48" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
-                    <circle cx="72" cy="36" r="1.8" fill="#a5f3fc" fillOpacity="0.8" />
-                    <circle cx="118" cy="76" r="2.5" fill="#22d3ee" fillOpacity="0.75" />
-                    <circle cx="740" cy="52" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
-                    <circle cx="718" cy="38" r="1.8" fill="#a5f3fc" fillOpacity="0.8" />
-                    <circle cx="668" cy="78" r="2.5" fill="#22d3ee" fillOpacity="0.75" />
-                  </svg>
-                )}
-
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="flex items-center gap-4 mb-3.5">
-                    <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
-                    <div className="w-[2px] h-11 bg-gradient-to-b from-transparent via-[#00f5ff] to-transparent" />
-                    <div className="flex flex-col">
-                      <div className="flex items-baseline font-tech tracking-normal">
-                        <span className="text-[26px] italic font-black text-[#00f5ff]">IR</span>
-                        <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
-                      </div>
-                      <div className="w-full h-[2px] bg-gradient-to-r from-[#00f5ff] via-[#67e8f9] to-[#00f5ff] my-0.5" />
-                      <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.26em]">
-                        IDEAS <span className="text-[#00f5ff]">|</span> INNOVATION <span className="text-[#00f5ff]">|</span> IMPACT
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-11 py-1.5 bg-[#000000] border-2 border-[#00f5ff] rounded-full shadow-md">
-                    <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
-                      INTERNSHIP OFFER LETTER
-                    </h1>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
-                <div className="absolute bottom-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/50" />
-              </div>
-            )}
+            {/* 1. TOP HEADER BANNER (Original Full-Bleed Cyber Header) */}
+            <div className="w-full block overflow-hidden shrink-0 select-none">
+              <img
+                src="/cyber-header-perfect.png"
+                alt="IR InfoTech Official Header"
+                className="w-full block pointer-events-none"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
             <div className="px-11 pt-4 pb-2 flex-1 flex flex-col justify-between">
@@ -430,75 +329,15 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. DYNAMIC FOOTER BANNER BY SELECTED THEME */}
-            {themeStyle === 'cyber_glow' ? (
-              <div className="w-full block overflow-hidden shrink-0 select-none">
-                <img
-                  src="/cyber-footer-perfect.png"
-                  alt="IR InfoTech Extra Glowy Cyber Footer"
-                  className="w-full block pointer-events-none"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
-              </div>
-            ) : (
-              <div
-                className={`relative w-full px-8 pt-4 pb-3.5 text-slate-100 shrink-0 select-none overflow-hidden ${
-                  themeStyle === 'oceanic_teal'
-                    ? 'bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917]'
-                    : 'bg-[#000000]'
-                }`}
-              >
-                <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
-                <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
-
-                {themeStyle !== 'minimal_exec' && (
-                  <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 78" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="offerFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
-                        <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
-                        <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M0,44 C170,8 350,68 550,24 C665,4 738,38 794,16 L794,78 L0,78 Z" fill="url(#offerFtrWave)" />
-                    <path d="M0,42 C170,6 350,66 550,22 C665,2 738,36 794,14" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" />
-                    <path d="M0,60 C210,26 400,74 610,40 C700,26 755,50 794,36" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
-                    <circle cx="68" cy="30" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
-                    <circle cx="726" cy="24" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
-                  </svg>
-                )}
-
-                <div className="relative z-10 space-y-1.5 text-[10px]">
-                  <div className="flex items-center justify-between border-b border-cyan-500/20 pb-1.5">
-                    <span className="flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#00d4e6]" />
-                      <span>https://ir-infotech-three.vercel.app/</span>
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#00d4e6]" />
-                      <span>info.irinfotech@gmail.com</span>
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#00d4e6]" />
-                      <span>+91 84889 84951</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-[9.5px] text-slate-300">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-[#00d4e6]" />
-                      <span>Anand, Gujarat, India</span>
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-3 h-3 text-[#00d4e6]" />
-                      <span>Udyam Registered Enterprise</span>
-                    </span>
-                    <span className="font-mono text-slate-200">
-                      Udyam Registration No.: <strong className="text-[#00e5ff]">UDYAM-GJ-03-0089721</strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
+            {/* 4. BOTTOM FOOTER BANNER (Original Full-Bleed Cyber Footer) */}
+            <div className="w-full block overflow-hidden shrink-0 select-none">
+              <img
+                src="/cyber-footer-perfect.png"
+                alt="IR InfoTech Official Footer"
+                className="w-full block pointer-events-none"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
+            </div>
 
           </div>
 
