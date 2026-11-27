@@ -218,60 +218,99 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. CRISP CYBER HEADER BANNER (GLOW ON WAVE DESIGNS ONLY — ZERO GLOW ON BORDERS OR TITLE BADGE) */}
-            <div className="relative w-full bg-[#02070f] px-10 pt-5 pb-6 border-b-[2.5px] border-[#0891b2] overflow-hidden shrink-0 select-none">
-              {/* Flowing Aquatic/Cyber Wave Designs on Sides (Subtle Design Glow Only) */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 148" preserveAspectRatio="none">
+            {/* 1. RICH CYBER-AQUATIC HEADER (INTRICATE FLOWING WAVES + TECH CORNER PLATES + CHAMFERED TITLE) */}
+            <div className="relative w-full bg-[#01050c] px-10 pt-5 pb-6 border-b-[2.5px] border-[#0891b2] overflow-hidden shrink-0 select-none">
+              {/* Rich Multi-Strand Cyber-Aquatic Wave & Circuit SVG */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 152" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="hdrWaveFill" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.28" />
-                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.08" />
-                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.28" />
+                  <linearGradient id="hdrRichGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.42" />
+                    <stop offset="30%" stopColor="#0891b2" stopOpacity="0.18" />
+                    <stop offset="50%" stopColor="#021824" stopOpacity="0.02" />
+                    <stop offset="70%" stopColor="#0891b2" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.42" />
                   </linearGradient>
+                  <linearGradient id="hdrRichGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.34" />
+                    <stop offset="45%" stopColor="#0e7490" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.34" />
+                  </linearGradient>
+                  <radialGradient id="hdrCenterHalo" cx="50%" cy="42%" r="45%">
+                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="#01050c" stopOpacity="0" />
+                  </radialGradient>
                   <filter id="hdrDesignGlow" x="-10%" y="-20%" width="120%" height="140%">
-                    <feGaussianBlur stdDeviation="2.2" result="blur" />
+                    <feGaussianBlur stdDeviation="2.4" result="blur" />
                     <feMerge>
                       <feMergeNode in="blur" />
                       <feMergeNode in="SourceGraphic" />
                     </feMerge>
                   </filter>
                 </defs>
-                <path d="M0,92 C160,30 280,122 440,78 C590,36 690,104 794,55 L794,148 L0,148 Z" fill="url(#hdrWaveFill)" />
-                <path d="M0,88 C160,26 280,118 440,74 C590,32 690,100 794,51" fill="none" stroke="#00e5ff" strokeWidth="1.6" strokeOpacity="0.75" filter="url(#hdrDesignGlow)" />
-                <path d="M0,108 C190,55 340,132 520,90 C640,62 725,112 794,82" fill="none" stroke="#06b6d4" strokeWidth="1.1" strokeOpacity="0.55" />
-                <path d="M0,26 C150,64 295,12 455,38 C605,62 705,18 794,38" fill="none" stroke="#22d3ee" strokeWidth="1" strokeOpacity="0.45" />
+
+                {/* Subtle Center Ambient Depth */}
+                <rect x="0" y="0" width="794" height="152" fill="url(#hdrCenterHalo)" />
+
+                {/* Sweeping Corner Cyber-Tech Plates */}
+                <path d="M0,0 L160,0 L125,22 L0,22 Z" fill="#062836" fillOpacity="0.7" />
+                <path d="M794,0 L634,0 L669,22 L794,22 Z" fill="#062836" fillOpacity="0.7" />
+                <path d="M18,10 L135,10 L118,22" fill="none" stroke="#00e5ff" strokeWidth="1" strokeOpacity="0.55" />
+                <path d="M776,10 L659,10 L676,22" fill="none" stroke="#00e5ff" strokeWidth="1" strokeOpacity="0.55" />
+
+                {/* Layered Flowing Aquatic Wave Ribbons */}
+                <path d="M0,62 C130,8 250,118 405,66 C560,14 670,105 794,42 L794,152 L0,152 Z" fill="url(#hdrRichGrad1)" />
+                <path d="M0,98 C175,42 325,138 505,82 C640,40 725,112 794,72 L794,152 L0,152 Z" fill="url(#hdrRichGrad2)" />
+
+                {/* Luminous Multi-Strand Wave Filaments */}
+                <path d="M0,60 C130,6 250,116 405,64 C560,12 670,103 794,40" fill="none" stroke="#00f0ff" strokeWidth="2" strokeOpacity="0.88" filter="url(#hdrDesignGlow)" />
+                <path d="M0,95 C175,39 325,135 505,79 C640,37 725,109 794,69" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeOpacity="0.72" />
+                <path d="M0,114 C210,72 365,142 560,98 C675,72 740,122 794,95" fill="none" stroke="#38bdf8" strokeWidth="0.9" strokeOpacity="0.5" />
+                <path d="M0,26 C155,72 290,10 455,44 C610,76 705,16 794,38" fill="none" stroke="#67e8f9" strokeWidth="1.1" strokeOpacity="0.55" />
+
+                {/* Cyber-Aquatic Circuit Nodes & Particles */}
+                <circle cx="52" cy="44" r="3" fill="#00f0ff" filter="url(#hdrDesignGlow)" />
+                <circle cx="115" cy="72" r="2" fill="#67e8f9" />
+                <circle cx="188" cy="54" r="1.5" fill="#a5f3fc" />
+                <circle cx="742" cy="48" r="3" fill="#00f0ff" filter="url(#hdrDesignGlow)" />
+                <circle cx="678" cy="74" r="2" fill="#67e8f9" />
+                <circle cx="605" cy="56" r="1.5" fill="#a5f3fc" />
               </svg>
 
               <div className="relative z-10 flex flex-col items-center">
                 {/* Official Logo Lockup */}
                 <div className="flex items-center gap-4 mb-3.5">
-                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
-                  <div className="w-[1.5px] h-11 bg-[#06b6d4]" />
+                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain drop-shadow-[0_0_8px_rgba(0,240,255,0.45)]" />
+                  <div className="w-[1.5px] h-11 bg-gradient-to-b from-transparent via-[#00e5ff] to-transparent" />
                   <div className="flex flex-col">
                     <div className="flex items-baseline font-tech tracking-normal">
-                      <span className="text-[26px] italic font-black text-[#00e5ff]">IR</span>
+                      <span className="text-[26px] italic font-black text-[#00f0ff]">IR</span>
                       <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
                     </div>
-                    <div className="w-full h-[1.5px] bg-[#06b6d4] my-0.5" />
-                    <p className="text-[9px] font-sub uppercase font-bold text-slate-200 tracking-[0.26em]">
-                      IDEAS <span className="text-[#06b6d4]">|</span> INNOVATION <span className="text-[#06b6d4]">|</span> IMPACT
+                    <div className="w-full h-[1.5px] bg-gradient-to-r from-[#00e5ff] via-[#67e8f9] to-[#00e5ff] my-0.5" />
+                    <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.26em]">
+                      IDEAS <span className="text-[#00e5ff]">|</span> INNOVATION <span className="text-[#00e5ff]">|</span> IMPACT
                     </p>
                   </div>
                 </div>
 
-                {/* Clean Chamfered Title Banner (Crisp Border, ZERO Glow Around Borders) */}
+                {/* Intricate Chamfered Cyber Title Plate (Crisp Border, Zero Halo Bleeding) */}
                 <div className="relative flex items-center justify-center w-full">
-                  <div className="h-[1px] flex-1 bg-[#0891b2]/60" />
+                  <div className="flex items-center flex-1 gap-1.5">
+                    <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#0891b2]" />
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#06b6d4]" />
+                  </div>
                   <div
-                    className="px-10 py-1.5 bg-[#03131e] border-[1.5px] border-[#06b6d4] mx-3"
+                    className="px-11 py-1.5 bg-gradient-to-r from-[#021420] via-[#073a4c] to-[#021420] border-[1.5px] border-[#06b6d4] mx-2.5"
                     style={{ clipPath: 'polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%)' }}
                   >
                     <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
                       INTERNSHIP OFFER LETTER
                     </h1>
                   </div>
-                  <div className="h-[1px] flex-1 bg-[#0891b2]/60" />
+                  <div className="flex items-center flex-1 gap-1.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#06b6d4]" />
+                    <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#0891b2]" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -377,19 +416,30 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. CRISP CYBER FOOTER BANNER (CLEAN STRAIGHT TOP BORDER, ZERO LINE GLOW) */}
-            <div className="relative w-full bg-[#02070f] border-t-[2.5px] border-[#0891b2] px-8 py-3.5 text-slate-200 shrink-0 select-none overflow-hidden">
-              {/* Subtle Wave Design Only (Zero Glow on Borders or Divider Lines) */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 74" preserveAspectRatio="none">
+            {/* 4. RICH CYBER-AQUATIC FOOTER (ARCHITECTURAL CORNER ACCENTS + WAVE DESIGNS, CRISP BORDERS) */}
+            <div className="relative w-full bg-[#01050c] border-t-[2.5px] border-[#0891b2] px-8 pt-4 pb-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 78" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="ftrWaveFill" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.22" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.04" />
-                    <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.22" />
+                  <linearGradient id="ftrRichGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.38" />
+                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.38" />
+                  </linearGradient>
+                  <linearGradient id="ftrRichGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.3" />
+                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.04" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.3" />
                   </linearGradient>
                 </defs>
-                <path d="M0,46 C180,14 360,64 560,28 C670,10 740,36 794,20 L794,74 L0,74 Z" fill="url(#ftrWaveFill)" />
-                <path d="M0,44 C180,12 360,62 560,26 C670,8 740,34 794,18" fill="none" stroke="#00e5ff" strokeWidth="1.4" strokeOpacity="0.6" filter="url(#hdrDesignGlow)" />
+                {/* Symmetric Cyber Corner Accents */}
+                <path d="M0,0 L70,0 L48,14 L0,14 Z" fill="#062836" fillOpacity="0.8" />
+                <path d="M794,0 L724,0 L746,14 L794,14 Z" fill="#062836" fillOpacity="0.8" />
+                <path d="M0,44 C170,10 350,66 550,24 C665,4 738,36 794,16 L794,78 L0,78 Z" fill="url(#ftrRichGrad1)" />
+                <path d="M0,60 C210,28 400,74 610,40 C700,26 755,50 794,36 L794,78 L0,78 Z" fill="url(#ftrRichGrad2)" />
+                <path d="M0,42 C170,8 350,64 550,22 C665,2 738,34 794,14" fill="none" stroke="#00f0ff" strokeWidth="1.6" strokeOpacity="0.78" filter="url(#hdrDesignGlow)" />
+                <path d="M0,58 C210,26 400,72 610,38 C700,24 755,48 794,34" fill="none" stroke="#22d3ee" strokeWidth="1.1" strokeOpacity="0.55" />
+                <circle cx="68" cy="30" r="2.2" fill="#00f0ff" />
+                <circle cx="726" cy="24" r="2.2" fill="#00f0ff" />
               </svg>
 
               <div className="relative z-10 space-y-2 text-[10px]">
