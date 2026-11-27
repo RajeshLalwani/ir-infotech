@@ -232,7 +232,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             <div className="px-11 pt-4 pb-2 flex-1 flex flex-col justify-between">
               <div>
                 {/* CLEAN PLAIN METADATA ROW (NO BOXES AROUND REF NO. OR DATE) */}
-                <div className="flex items-center justify-between pb-2.5 mb-3.5 border-b border-slate-200">
+                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
                   <div className="text-xs text-slate-700">
                     <span className="font-semibold text-slate-600">Ref. No.: </span>
                     <span className="text-slate-950 font-mono font-bold">{referenceNo}</span>
@@ -241,6 +241,13 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
                     <span className="font-semibold text-slate-600">Date: </span>
                     <span className="text-slate-950 font-bold">{formatDate(issueDate)}</span>
                   </div>
+                </div>
+
+                {/* SEPARATED EXECUTIVE DOCUMENT TITLE */}
+                <div className="text-center mb-3.5">
+                  <h1 className="text-[17px] font-black font-tech tracking-[0.22em] uppercase text-slate-950 inline-block border-b-2 border-[#0891b2] pb-1 px-4">
+                    INTERNSHIP OFFER LETTER
+                  </h1>
                 </div>
 
                 {/* FORMAL LETTER BODY (RICH PARAGRAPH PROSE, NO SUBJECT STRIP, NO TABLES/BOXES) */}

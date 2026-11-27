@@ -344,7 +344,14 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
                 </div>
               </div>
 
-              <p className="text-[9.5px] tracking-[0.3em] uppercase text-cyan-800 font-extrabold pt-0.5">
+              {/* SEPARATED EXECUTIVE DOCUMENT TITLE */}
+              <div className="pt-0.5">
+                <h1 className="text-[20px] font-black font-tech tracking-[0.22em] uppercase text-slate-950 inline-block border-b-2 border-[#0891b2] pb-1 px-6">
+                  CERTIFICATE OF INTERNSHIP COMPLETION
+                </h1>
+              </div>
+
+              <p className="text-[9.5px] tracking-[0.3em] uppercase text-cyan-800 font-extrabold">
                 HONORARY CREDENTIAL OF PROFESSIONAL ACHIEVEMENT & TECHNICAL EXCELLENCE
               </p>
 
