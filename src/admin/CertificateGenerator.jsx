@@ -319,30 +319,45 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
               </div>
             )}
 
-            {/* 1. VIBRANT AQUATIC CYBER HEADER BANNER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
-            <div className="relative z-10 bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] px-10 py-4 flex items-center justify-between border-b-[4px] border-[#00e5ff] overflow-hidden shrink-0">
-              {/* Vibrant Layered Aquatic Wave SVG */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 105" preserveAspectRatio="none">
+            {/* 1. EYE-CATCHY DARK + AQUATIC HEADER BANNER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
+            <div className="relative z-10 bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917] px-10 py-4 flex items-center justify-between overflow-hidden shrink-0">
+              {/* Architectural Double-Aqua Bottom Trim */}
+              <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
+              <div className="absolute bottom-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
+
+              {/* Rich Multi-Layer Aquatic Wave & Current SVG */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 110" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="certWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.45" />
+                  <linearGradient id="certAqua1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
+                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.2" />
+                    <stop offset="50%" stopColor="#042f40" stopOpacity="0.06" />
+                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.2" />
+                    <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
                   </linearGradient>
-                  <linearGradient id="certWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
-                    <stop offset="50%" stopColor="#0284c7" stopOpacity="0.08" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.35" />
+                  <linearGradient id="certAqua2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.48" />
+                    <stop offset="50%" stopColor="#0e7490" stopOpacity="0.08" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.48" />
+                  </linearGradient>
+                  <linearGradient id="certCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#67e8f9" />
+                    <stop offset="50%" stopColor="#00f5ff" />
+                    <stop offset="100%" stopColor="#38bdf8" />
                   </linearGradient>
                 </defs>
-                <path d="M0,70 C220,20 400,98 630,55 C820,20 960,78 1080,44 L1080,105 L0,105 Z" fill="url(#certWaveGrad1)" />
-                <path d="M0,88 C260,44 460,102 720,68 C880,46 990,88 1080,64 L1080,105 L0,105 Z" fill="url(#certWaveGrad2)" />
-                <path d="M0,66 C220,16 400,94 630,51 C820,16 960,74 1080,40" fill="none" stroke="#00f0ff" strokeWidth="1.8" strokeOpacity="0.85" />
-                <path d="M0,84 C260,40 460,98 720,64 C880,42 990,84 1080,60" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.65" />
-                <path d="M0,20 C200,52 420,10 660,36 C860,58 980,18 1080,34" fill="none" stroke="#22d3ee" strokeWidth="1.1" strokeOpacity="0.55" />
-                <circle cx="140" cy="44" r="3" fill="#00f0ff" />
-                <circle cx="940" cy="56" r="3" fill="#00f0ff" />
-                <circle cx="480" cy="76" r="2.2" fill="#67e8f9" />
+                <path d="M0,66 C220,14 400,98 630,52 C820,14 960,76 1080,40 L1080,110 L0,110 Z" fill="url(#certAqua1)" />
+                <path d="M0,88 C260,40 460,104 720,66 C880,44 990,88 1080,62 L1080,110 L0,110 Z" fill="url(#certAqua2)" />
+                <path d="M0,0 L280,0 C205,40 110,50 0,30 Z" fill="#00e5ff" fillOpacity="0.14" />
+                <path d="M1080,0 L800,0 C875,40 970,50 1080,30 Z" fill="#00e5ff" fillOpacity="0.14" />
+
+                <path d="M0,64 C220,12 400,96 630,50 C820,12 960,74 1080,38" fill="none" stroke="url(#certCrest)" strokeWidth="2.2" strokeOpacity="0.9" />
+                <path d="M0,84 C260,36 460,100 720,62 C880,40 990,84 1080,58" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeOpacity="0.7" />
+                <path d="M0,22 C210,54 430,8 670,36 C870,58 985,16 1080,34" fill="none" stroke="#67e8f9" strokeWidth="1.1" strokeOpacity="0.55" />
+
+                <circle cx="135" cy="40" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
+                <circle cx="945" cy="52" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
+                <circle cx="480" cy="76" r="2.5" fill="#67e8f9" fillOpacity="0.8" />
               </svg>
 
               {/* Left: Official 3D Cyber Eye Emblem + Brand Lockup */}
@@ -472,19 +487,25 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* VIBRANT AQUATIC CYBER FOOTER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
-              <div className="relative bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] border-t-[4px] border-[#00e5ff] px-10 py-3 text-slate-100 overflow-hidden">
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 55" preserveAspectRatio="none">
+              {/* EYE-CATCHY DARK + AQUATIC FOOTER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
+              <div className="relative bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917] px-10 pt-3.5 pb-3 text-slate-100 overflow-hidden">
+                {/* Architectural Double-Aqua Top Trim */}
+                <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
+                <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
+
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 58" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="certFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
+                      <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
                       <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
-                      <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
                     </linearGradient>
                   </defs>
-                  <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,55 L0,55 Z" fill="url(#certFtrWave)" />
-                  <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f0ff" strokeWidth="1.5" strokeOpacity="0.75" />
-                  <path d="M0,46 C280,22 520,52 800,30 C940,18 1020,38 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.55" />
+                  <path d="M0,34 C240,6 480,48 740,18 C900,2 1000,28 1080,12 L1080,58 L0,58 Z" fill="url(#certFtrWave)" />
+                  <path d="M0,32 C240,4 480,46 740,16 C900,0 1000,26 1080,10" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" />
+                  <path d="M0,48 C280,22 520,54 800,32 C940,18 1020,40 1080,28" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
+                  <circle cx="92" cy="24" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
+                  <circle cx="988" cy="20" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
                 </svg>
                 <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
                   <div className="flex items-center gap-4">

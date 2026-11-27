@@ -218,62 +218,78 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. VIBRANT AQUATIC CYBER HEADER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
-            <div className="relative w-full bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] px-10 pt-5 pb-7 border-b-[4px] border-[#00e5ff] overflow-hidden shrink-0 select-none">
-              {/* Vibrant Layered Aquatic Wave SVG */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 145" preserveAspectRatio="none">
+            {/* 1. EYE-CATCHY DARK + AQUATIC HEADER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
+            <div className="relative w-full bg-gradient-to-br from-[#010712] via-[#042a3d] to-[#010917] px-10 pt-5 pb-7 overflow-hidden shrink-0 select-none">
+              {/* Rich Multi-Layer Aquatic Wave & Current SVG */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 155" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="offerWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.45" />
-                    <stop offset="35%" stopColor="#06b6d4" stopOpacity="0.18" />
-                    <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
-                    <stop offset="65%" stopColor="#06b6d4" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.45" />
+                  <linearGradient id="aquaDepth1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.42" />
+                    <stop offset="35%" stopColor="#0891b2" stopOpacity="0.22" />
+                    <stop offset="50%" stopColor="#042f40" stopOpacity="0.08" />
+                    <stop offset="65%" stopColor="#0891b2" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.42" />
                   </linearGradient>
-                  <linearGradient id="offerWaveGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.38" />
-                    <stop offset="50%" stopColor="#0284c7" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.38" />
+                  <linearGradient id="aquaDepth2" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.48" />
+                    <stop offset="45%" stopColor="#0e7490" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.48" />
+                  </linearGradient>
+                  <linearGradient id="aquaCrest" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#67e8f9" />
+                    <stop offset="50%" stopColor="#00f5ff" />
+                    <stop offset="100%" stopColor="#38bdf8" />
                   </linearGradient>
                 </defs>
-                {/* Filled Flowing Aquatic Ribbons */}
-                <path d="M0,88 C150,22 280,122 460,78 C605,42 700,102 794,60 L794,145 L0,145 Z" fill="url(#offerWaveGrad1)" />
-                <path d="M0,112 C185,58 345,135 535,92 C655,64 730,115 794,88 L794,145 L0,145 Z" fill="url(#offerWaveGrad2)" />
-                {/* Crisp High-Contrast Aquatic Wave Lines */}
-                <path d="M0,84 C150,18 280,118 460,74 C605,38 700,98 794,56" fill="none" stroke="#00f0ff" strokeWidth="1.8" strokeOpacity="0.85" />
-                <path d="M0,104 C185,50 345,128 535,84 C655,56 730,108 794,80" fill="none" stroke="#38bdf8" strokeWidth="1.3" strokeOpacity="0.7" />
-                <path d="M0,26 C145,68 295,10 455,40 C605,68 705,18 794,42" fill="none" stroke="#22d3ee" strokeWidth="1.2" strokeOpacity="0.6" />
-                {/* Crisp Circuit-Aqua Accent Nodes */}
-                <circle cx="88" cy="54" r="3" fill="#00f0ff" />
-                <circle cx="702" cy="70" r="3" fill="#00f0ff" />
-                <circle cx="155" cy="82" r="2.2" fill="#67e8f9" />
-                <circle cx="635" cy="50" r="2.2" fill="#67e8f9" />
+
+                {/* Deep Aquatic Wave Ribbons */}
+                <path d="M0,70 C140,10 260,125 420,72 C570,22 680,108 794,45 L794,155 L0,155 Z" fill="url(#aquaDepth1)" />
+                <path d="M0,105 C175,45 320,145 505,88 C635,48 725,118 794,78 L794,155 L0,155 Z" fill="url(#aquaDepth2)" />
+                <path d="M0,0 L240,0 C175,48 95,62 0,38 Z" fill="#00e5ff" fillOpacity="0.14" />
+                <path d="M794,0 L554,0 C619,48 699,62 794,38 Z" fill="#00e5ff" fillOpacity="0.14" />
+
+                {/* Sweeping Aqua Crest Strokes */}
+                <path d="M0,68 C140,8 260,123 420,70 C570,20 680,106 794,43" fill="none" stroke="url(#aquaCrest)" strokeWidth="2.2" strokeOpacity="0.9" />
+                <path d="M0,102 C175,42 320,142 505,85 C635,45 725,115 794,75" fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeOpacity="0.75" />
+                <path d="M0,32 C155,75 285,12 455,44 C615,74 715,18 794,40" fill="none" stroke="#67e8f9" strokeWidth="1.1" strokeOpacity="0.55" />
+
+                {/* Aquatic Droplet / Bubble & Circuit Accents */}
+                <circle cx="54" cy="48" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
+                <circle cx="72" cy="36" r="1.8" fill="#a5f3fc" fillOpacity="0.8" />
+                <circle cx="118" cy="76" r="2.5" fill="#22d3ee" fillOpacity="0.75" />
+                <circle cx="740" cy="52" r="3.5" fill="#00f5ff" fillOpacity="0.85" />
+                <circle cx="718" cy="38" r="1.8" fill="#a5f3fc" fillOpacity="0.8" />
+                <circle cx="668" cy="78" r="2.5" fill="#22d3ee" fillOpacity="0.75" />
               </svg>
 
               <div className="relative z-10 flex flex-col items-center">
                 {/* Official Logo Lockup */}
                 <div className="flex items-center gap-4 mb-3.5">
                   <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-14 h-14 object-contain" />
-                  <div className="w-[2px] h-11 bg-[#00f0ff]" />
+                  <div className="w-[2px] h-11 bg-gradient-to-b from-transparent via-[#00f5ff] to-transparent" />
                   <div className="flex flex-col">
                     <div className="flex items-baseline font-tech tracking-normal">
-                      <span className="text-[26px] italic font-black text-[#00f0ff]">IR</span>
+                      <span className="text-[26px] italic font-black text-[#00f5ff]">IR</span>
                       <span className="text-[26px] italic font-black text-white ml-1.5">InfoTech</span>
                     </div>
-                    <div className="w-full h-[2px] bg-gradient-to-r from-[#00f0ff] via-[#38bdf8] to-[#00f0ff] my-0.5" />
+                    <div className="w-full h-[2px] bg-gradient-to-r from-[#00f5ff] via-[#67e8f9] to-[#00f5ff] my-0.5" />
                     <p className="text-[9px] font-sub uppercase font-bold text-cyan-100 tracking-[0.26em]">
-                      IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
+                      IDEAS <span className="text-[#00f5ff]">|</span> INNOVATION <span className="text-[#00f5ff]">|</span> IMPACT
                     </p>
                   </div>
                 </div>
 
-                {/* Crisp High-Contrast Aquatic Title Banner */}
-                <div className="px-10 py-1.5 bg-gradient-to-r from-[#031926] via-[#083b4f] to-[#031926] border-2 border-[#00f0ff] rounded-full shadow-md">
+                {/* Chamfered Aquatic-Tech Title Banner */}
+                <div className="px-11 py-1.5 bg-gradient-to-r from-[#021420] via-[#074357] to-[#021420] border-2 border-[#00f5ff] rounded-full shadow-md">
                   <h1 className="text-sm font-black text-white font-tech tracking-[0.26em] uppercase">
                     INTERNSHIP OFFER LETTER
                   </h1>
                 </div>
               </div>
+
+              {/* Architectural Double-Aqua Bottom Trim */}
+              <div className="absolute bottom-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
+              <div className="absolute bottom-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/50" />
             </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
@@ -377,19 +393,25 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. VIBRANT AQUATIC CYBER FOOTER (HIGH-CONTRAST DARK + ELECTRIC AQUA, ZERO BLUR) */}
-            <div className="relative w-full bg-gradient-to-r from-[#020a18] via-[#063244] to-[#020a18] border-t-[4px] border-[#00e5ff] px-8 py-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
-              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 75" preserveAspectRatio="none">
+            {/* 4. EYE-CATCHY DARK + AQUATIC FOOTER (DEEP OCEANIC TEAL + FLOWING AQUA CURRENTS) */}
+            <div className="relative w-full bg-gradient-to-tr from-[#010712] via-[#042a3d] to-[#010917] px-8 pt-4 pb-3.5 text-slate-100 shrink-0 select-none overflow-hidden">
+              {/* Architectural Double-Aqua Top Trim */}
+              <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#0284c7] via-[#00f5ff] to-[#0284c7]" />
+              <div className="absolute top-[5px] left-12 right-12 h-[1px] bg-[#67e8f9]/45" />
+
+              <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 78" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="offerFtrWave" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#00f0ff" stopOpacity="0.4" />
+                    <stop offset="0%" stopColor="#00f5ff" stopOpacity="0.45" />
                     <stop offset="50%" stopColor="#0891b2" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="#00f0ff" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#00f5ff" stopOpacity="0.45" />
                   </linearGradient>
                 </defs>
-                <path d="M0,45 C180,10 360,65 560,25 C670,6 740,35 794,18 L794,75 L0,75 Z" fill="url(#offerFtrWave)" />
-                <path d="M0,42 C180,8 360,62 560,22 C670,4 740,32 794,16" fill="none" stroke="#00f0ff" strokeWidth="1.5" strokeOpacity="0.75" />
-                <path d="M0,58 C210,28 400,72 610,40 C700,26 755,48 794,38" fill="none" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.55" />
+                <path d="M0,44 C170,8 350,68 550,24 C665,4 738,38 794,16 L794,78 L0,78 Z" fill="url(#offerFtrWave)" />
+                <path d="M0,42 C170,6 350,66 550,22 C665,2 738,36 794,14" fill="none" stroke="#00f5ff" strokeWidth="1.8" strokeOpacity="0.85" />
+                <path d="M0,60 C210,26 400,74 610,40 C700,26 755,50 794,36" fill="none" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.6" />
+                <circle cx="68" cy="30" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
+                <circle cx="726" cy="24" r="2.5" fill="#00f5ff" fillOpacity="0.8" />
               </svg>
               <div className="relative z-10 space-y-1.5 text-[10px]">
                 {/* Row 1: Website, Email, Phone */}
