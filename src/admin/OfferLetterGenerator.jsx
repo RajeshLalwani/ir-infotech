@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Download, Edit3, Globe, Mail, Phone, MapPin, ShieldCheck } from 'lucide-react';
+import { X, Download, Edit3 } from 'lucide-react';
 import OfficialSeal from '../components/OfficialSeal';
 import { createOfferLetter, generateNextOfferReference, getCompanySettings } from '../services/db';
 import jsPDF from 'jspdf';
@@ -218,108 +218,14 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             className="w-[794px] min-h-[1123px] bg-white text-slate-800 relative flex flex-col justify-between shadow-2xl font-sans leading-normal selection:bg-cyan-200 selection:text-black box-border overflow-hidden"
             style={{ width: '794px', minHeight: '1123px', padding: 0 }}
           >
-            {/* 1. PURE BLACK HEADER WITH BLENDED AQUATIC WAVES + NEURAL NETWORK & PROTRUDING CHAMFERED BADGE */}
-            <div className="relative w-full bg-white shrink-0 select-none pb-1">
-              {/* Black Header Canvas */}
-              <div className="relative w-full bg-[#000000] px-10 pt-5 pb-9 border-b-[2px] border-[#00e5ff] overflow-hidden">
-                {/* Blended Aquatic Waves + IT Neural Network SVG */}
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 156" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="hdrWaveBlend1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.32" />
-                      <stop offset="35%" stopColor="#0891b2" stopOpacity="0.12" />
-                      <stop offset="65%" stopColor="#0891b2" stopOpacity="0.12" />
-                      <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.32" />
-                    </linearGradient>
-                    <linearGradient id="hdrWaveBlend2" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.26" />
-                      <stop offset="50%" stopColor="#000000" stopOpacity="0" />
-                      <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.26" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Flowing Aquatic Wave Ribbons */}
-                  <path d="M0,76 C145,16 270,122 430,72 C585,24 685,108 794,46 L794,156 L0,156 Z" fill="url(#hdrWaveBlend1)" />
-                  <path d="M0,108 C185,52 330,142 510,88 C640,48 725,118 794,80 L794,156 L0,156 Z" fill="url(#hdrWaveBlend2)" />
-                  <path d="M0,74 C145,14 270,120 430,70 C585,22 685,106 794,44" fill="none" stroke="#00e5ff" strokeWidth="1.4" strokeOpacity="0.7" />
-                  <path d="M0,106 C185,50 330,140 510,86 C640,46 725,116 794,78" fill="none" stroke="#06b6d4" strokeWidth="1" strokeOpacity="0.5" />
-
-                  {/* Blended IT Neural Network (Neurons & PCB Traces) */}
-                  <g stroke="#22d3ee" strokeOpacity="0.5" strokeWidth="1" fill="none">
-                    <line x1="24" y1="24" x2="78" y2="50" />
-                    <line x1="24" y1="24" x2="48" y2="86" />
-                    <line x1="78" y1="50" x2="144" y2="30" />
-                    <line x1="78" y1="50" x2="118" y2="98" />
-                    <line x1="78" y1="50" x2="48" y2="86" />
-                    <line x1="48" y1="86" x2="118" y2="98" />
-                    <line x1="118" y1="98" x2="178" y2="68" />
-                    <line x1="144" y1="30" x2="178" y2="68" />
-                    <polyline points="0,56 32,56 48,86" stroke="#00e5ff" strokeOpacity="0.45" />
-                    <line x1="770" y1="24" x2="716" y2="50" />
-                    <line x1="770" y1="24" x2="746" y2="86" />
-                    <line x1="716" y1="50" x2="650" y2="30" />
-                    <line x1="716" y1="50" x2="676" y2="98" />
-                    <line x1="716" y1="50" x2="746" y2="86" />
-                    <line x1="746" y1="86" x2="676" y2="98" />
-                    <line x1="676" y1="98" x2="616" y2="68" />
-                    <line x1="650" y1="30" x2="616" y2="68" />
-                    <polyline points="794,56 762,56 746,86" stroke="#00e5ff" strokeOpacity="0.45" />
-                  </g>
-                  <g>
-                    <circle cx="24" cy="24" r="3" fill="#00f0ff" />
-                    <circle cx="78" cy="50" r="3.8" fill="#00f0ff" />
-                    <circle cx="48" cy="86" r="2.8" fill="#22d3ee" />
-                    <circle cx="144" cy="30" r="2.6" fill="#00e5ff" />
-                    <circle cx="118" cy="98" r="3.2" fill="#06b6d4" />
-                    <circle cx="178" cy="68" r="2.2" fill="#67e8f9" />
-                    <circle cx="770" cy="24" r="3" fill="#00f0ff" />
-                    <circle cx="716" cy="50" r="3.8" fill="#00f0ff" />
-                    <circle cx="746" cy="86" r="2.8" fill="#22d3ee" />
-                    <circle cx="650" cy="30" r="2.6" fill="#00e5ff" />
-                    <circle cx="676" cy="98" r="3.2" fill="#06b6d4" />
-                    <circle cx="616" cy="68" r="2.2" fill="#67e8f9" />
-                  </g>
-                </svg>
-
-                {/* Enlarged Official Logo Lockup */}
-                <div className="relative z-10 flex items-center justify-center gap-5">
-                  <img src="/ir-logo.png" alt="IR InfoTech Emblem" className="w-[70px] h-[70px] object-contain" />
-                  <div className="w-[2px] h-14 bg-[#00f0ff]" />
-                  <div className="flex flex-col">
-                    <div className="flex items-baseline font-tech tracking-normal">
-                      <span className="text-[34px] leading-none italic font-black text-[#00f0ff]">IR</span>
-                      <span className="text-[34px] leading-none italic font-black text-white ml-2">InfoTech</span>
-                    </div>
-                    <div className="w-full h-[2px] bg-[#00f0ff] my-1" />
-                    <p className="text-[10.5px] font-sub uppercase font-bold text-white tracking-[0.28em]">
-                      IDEAS <span className="text-[#00f0ff]">|</span> INNOVATION <span className="text-[#00f0ff]">|</span> IMPACT
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Straddling Chamfered Hexagon Title Badge (Exact Reference Shape, Zero Glow Halo) */}
-              <div className="relative z-20 -mt-[21px] flex justify-center">
-                <div className="relative w-[490px] h-[42px] flex items-center justify-center">
-                  <svg className="absolute inset-0 w-full h-full" viewBox="0 0 490 42" preserveAspectRatio="none">
-                    <polygon
-                      points="20,1 470,1 488,21 470,41 20,41 2,21"
-                      fill="#000000"
-                      stroke="#00e5ff"
-                      strokeWidth="2.2"
-                    />
-                    <polygon
-                      points="23,5 467,5 482,21 467,37 23,37 8,21"
-                      fill="none"
-                      stroke="#0891b2"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                  <h1 className="relative z-10 text-[16px] font-black text-white font-tech tracking-[0.24em] uppercase">
-                    INTERNSHIP OFFER LETTER
-                  </h1>
-                </div>
-              </div>
+            {/* 1. ENHANCED OFFICIAL HEADER BANNER (EXTRACTED & GLOW-ADJUSTED FROM REFERENCE) */}
+            <div className="w-full block overflow-hidden shrink-0 select-none">
+              <img
+                src="/cyber-header-perfect.png"
+                alt="IR InfoTech Official Header"
+                className="w-full block pointer-events-none"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
             </div>
 
             {/* 2. BODY CONTENT CONTAINER */}
@@ -423,87 +329,14 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
               </div>
             </div>
 
-            {/* 4. CHAMFERED STEPPED CYBER FOOTER (BLENDED WAVES + NEURONS, ZERO GLOW HALO) */}
-            <div className="relative w-full bg-white pt-1.5 shrink-0 select-none">
-              <div className="relative w-full px-10 pt-6 pb-3.5 text-white overflow-hidden">
-                {/* Stepped Chamfered Black Cradle + Blended Aquatic Waves + Neurons */}
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 794 94" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="ftrWaveBlend" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.3" />
-                      <stop offset="45%" stopColor="#0891b2" stopOpacity="0.06" />
-                      <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.3" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Stepped Chamfered Pure Black Cradle */}
-                  <path d="M0,4 L70,4 L92,16 L702,16 L724,4 L794,4 L794,94 L0,94 Z" fill="#000000" />
-
-                  {/* Blended Aquatic Waves Inside Cradle */}
-                  <path d="M0,56 C160,24 340,78 550,36 C670,14 740,48 794,28 L794,94 L0,94 Z" fill="url(#ftrWaveBlend)" />
-                  <path d="M0,54 C160,22 340,76 550,34 C670,12 740,46 794,26" fill="none" stroke="#00e5ff" strokeWidth="1.2" strokeOpacity="0.55" />
-
-                  {/* Blended Aquatic Neurons */}
-                  <g stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1" fill="none">
-                    <line x1="18" y1="26" x2="60" y2="48" />
-                    <line x1="18" y1="26" x2="36" y2="72" />
-                    <line x1="60" y1="48" x2="104" y2="30" />
-                    <line x1="60" y1="48" x2="90" y2="74" />
-                    <line x1="776" y1="26" x2="734" y2="48" />
-                    <line x1="776" y1="26" x2="758" y2="72" />
-                    <line x1="734" y1="48" x2="690" y2="30" />
-                    <line x1="734" y1="48" x2="704" y2="74" />
-                  </g>
-                  <g>
-                    <circle cx="18" cy="26" r="2.4" fill="#00f0ff" />
-                    <circle cx="60" cy="48" r="3" fill="#00f0ff" />
-                    <circle cx="36" cy="72" r="2" fill="#22d3ee" />
-                    <circle cx="104" cy="30" r="1.8" fill="#06b6d4" />
-                    <circle cx="776" cy="26" r="2.4" fill="#00f0ff" />
-                    <circle cx="734" cy="48" r="3" fill="#00f0ff" />
-                    <circle cx="758" cy="72" r="2" fill="#22d3ee" />
-                    <circle cx="690" cy="30" r="1.8" fill="#06b6d4" />
-                  </g>
-
-                  {/* Crisp Double Stepped Top Border (Zero Glow) */}
-                  <polyline points="0,4 70,4 92,16 702,16 724,4 794,4" fill="none" stroke="#00e5ff" strokeWidth="2.2" />
-                  <polyline points="0,8 68,8 90,20 704,20 726,8 794,8" fill="none" stroke="#0891b2" strokeWidth="1" />
-                </svg>
-
-                <div className="relative z-10 space-y-2 text-[10px] text-white">
-                  <div className="flex items-center justify-between border-b border-[#06b6d4]/55 pb-2">
-                    <span className="flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>https://ir-infotech-three.vercel.app/</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>info.irinfotech@gmail.com</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>+91 84889 84951</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-[9.5px] text-slate-100">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-[#00f0ff]" />
-                      <span>Anand, Gujarat, India</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <ShieldCheck className="w-3 h-3 text-[#00f0ff]" />
-                      <span>Udyam Registered Enterprise</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="font-mono text-white">
-                      Udyam Registration No.: <strong className="text-[#00f0ff]">UDYAM-GJ-03-0089721</strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
+            {/* 4. ENHANCED OFFICIAL FOOTER BANNER (EXTRACTED & GLOW-ADJUSTED FROM REFERENCE) */}
+            <div className="w-full block overflow-hidden shrink-0 select-none">
+              <img
+                src="/cyber-footer-perfect.png"
+                alt="IR InfoTech Official Footer"
+                className="w-full block pointer-events-none"
+                style={{ width: '100%', height: 'auto', display: 'block' }}
+              />
             </div>
 
           </div>

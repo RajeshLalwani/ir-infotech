@@ -486,70 +486,14 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
 
               </div>
 
-              {/* CHAMFERED STEPPED CYBER FOOTER (BLENDED WAVES + NEURONS, ZERO GLOW HALO) */}
-              <div className="relative bg-transparent px-10 pt-5 pb-3 text-white overflow-hidden">
-                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1080 68" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="certFtrBlend" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#00e5ff" stopOpacity="0.3" />
-                      <stop offset="50%" stopColor="#0891b2" stopOpacity="0.06" />
-                      <stop offset="100%" stopColor="#00e5ff" stopOpacity="0.3" />
-                    </linearGradient>
-                  </defs>
-                  {/* Stepped Chamfered Pure Black Cradle */}
-                  <path d="M0,4 L88,4 L110,15 L970,15 L992,4 L1080,4 L1080,68 L0,68 Z" fill="#000000" />
-                  {/* Blended Aquatic Waves */}
-                  <path d="M0,42 C240,12 480,56 740,24 C900,6 1000,36 1080,18 L1080,68 L0,68 Z" fill="url(#certFtrBlend)" />
-                  <path d="M0,40 C240,10 480,54 740,22 C900,4 1000,34 1080,16" fill="none" stroke="#00e5ff" strokeWidth="1.2" strokeOpacity="0.55" />
-                  {/* Blended Aquatic Neurons */}
-                  <g stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1" fill="none">
-                    <line x1="20" y1="22" x2="70" y2="44" />
-                    <line x1="70" y1="44" x2="125" y2="24" />
-                    <line x1="70" y1="44" x2="105" y2="58" />
-                    <line x1="1060" y1="22" x2="1010" y2="44" />
-                    <line x1="1010" y1="44" x2="955" y2="24" />
-                    <line x1="1010" y1="44" x2="975" y2="58" />
-                  </g>
-                  <g>
-                    <circle cx="20" cy="22" r="2.2" fill="#00f0ff" />
-                    <circle cx="70" cy="44" r="2.8" fill="#00f0ff" />
-                    <circle cx="125" cy="24" r="2" fill="#22d3ee" />
-                    <circle cx="1060" cy="22" r="2.2" fill="#00f0ff" />
-                    <circle cx="1010" cy="44" r="2.8" fill="#00f0ff" />
-                    <circle cx="955" cy="24" r="2" fill="#22d3ee" />
-                  </g>
-                  {/* Crisp Double Stepped Top Border (Zero Glow) */}
-                  <polyline points="0,4 88,4 110,15 970,15 992,4 1080,4" fill="none" stroke="#00e5ff" strokeWidth="2.2" />
-                  <polyline points="0,8 86,8 108,19 972,19 994,8 1080,8" fill="none" stroke="#0891b2" strokeWidth="1" />
-                </svg>
-                <div className="relative z-10 flex items-center justify-between text-[9.5px] font-sans">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>https://ir-infotech-three.vercel.app/</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>info.irinfotech@gmail.com</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <Phone className="w-3.5 h-3.5 text-[#00f0ff]" />
-                      <span>+91 84889 84951</span>
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3.5 text-slate-100">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-[#00f0ff]" />
-                      <span>Anand, Gujarat, India</span>
-                    </span>
-                    <span className="text-[#06b6d4] font-bold select-none">|</span>
-                    <span className="font-mono text-white">
-                      Udyam Reg.: <strong className="text-[#00f0ff]">UDYAM-GJ-03-0089721</strong>
-                    </span>
-                  </div>
-                </div>
+              {/* ENHANCED OFFICIAL FOOTER BANNER (MATCHING GLOW-ADJUSTED REFERENCE FOOTER) */}
+              <div className="w-full block overflow-hidden shrink-0 select-none">
+                <img
+                  src="/cert-footer-perfect.png"
+                  alt="IR InfoTech Official Footer"
+                  className="w-full block pointer-events-none"
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                />
               </div>
             </div>
 
