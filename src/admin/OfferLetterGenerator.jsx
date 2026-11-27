@@ -232,7 +232,7 @@ export default function OfferLetterGenerator({ isOpen, onClose, intern, onSucces
             <div className="px-11 pt-4 pb-2 flex-1 flex flex-col justify-between">
               <div>
                 {/* CLEAN PLAIN METADATA ROW (NO BOXES AROUND REF NO. OR DATE) */}
-                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200">
+                <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#0891b2]/35">
                   <div className="text-xs text-slate-700">
                     <span className="font-semibold text-slate-600">Ref. No.: </span>
                     <span className="text-slate-950 font-mono font-bold">{referenceNo}</span>

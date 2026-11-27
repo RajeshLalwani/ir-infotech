@@ -332,7 +332,7 @@ export default function CertificateGenerator({ isOpen, onClose, intern, existing
             {/* 2. CERTIFICATE BODY & CITATION (FLOWING PARAGRAPHS, ZERO TABLES, NO COLLEGE) */}
             <div className="relative z-10 px-12 pt-1 pb-2 text-center flex-1 flex flex-col justify-center space-y-2.5">
               {/* Clean Plain Credential Metadata Row (Zero Boxes, Zero Glow) */}
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200 text-xs text-slate-700">
+              <div className="flex items-center justify-between pb-2 border-b border-[#0891b2]/35 text-xs text-slate-700">
                 <div className="flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-cyan-700" />
                   <span className="font-semibold text-slate-600">Credential ID:</span>
